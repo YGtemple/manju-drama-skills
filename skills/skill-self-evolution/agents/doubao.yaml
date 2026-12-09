@@ -1,0 +1,7 @@
+interface:
+  display_name: "技能自我进化"
+  short_description: "每次实战后自动沉淀并升级技能"
+  default_prompt: "使用 $skill-self-evolution 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
