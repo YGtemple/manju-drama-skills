@@ -1,0 +1,7 @@
+interface:
+  display_name: "抖音素材转公众号"
+  short_description: "抖音链接一键变公众号选题素材包"
+  default_prompt: "使用 $douyin-to-wechat-material 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
