@@ -1,7 +1,0 @@
-interface:
-  display_name: "漫剧分镜撰写"
-  short_description: "按分镜组六字段标准写 AI 漫剧分镜"
-  default_prompt: "使用 $manju-storyboard 帮我完成……"
-
-policy:
-  allow_implicit_invocation: true
