@@ -1,6 +1,6 @@
 # manju-skill-navigator · 经验库
 
-共 3 条记录，2 条已固化。
+共 4 条记录，2 条已固化。
 
 > 本文件由 skill-self-evolution/scripts/evolve.py 从 evolution/log.jsonl 渲染，请勿手改。
 
@@ -34,3 +34,15 @@
 - 修正：推荐与拉取远程技能时必须指明仓库，不能只按技能名取；导航表里对同名技能标注（独立版）/（合集版）并写出颗粒度差异
 - 目标：references/remote-library.md
 - 证据：hack-scan/src 下 drama-storyboard-director--SKILL.md 与 video-skills-collection--skills_drama-storyboard-director_SKILL.md 行数与正文对比
+
+## 路由判据
+
+1 条，已固化 0 条。
+
+### e004 · 2026-12-09 · 待固化
+
+- 观察：第一版导航只按 name+description 建表，漏掉 baotou-dialect-film、code-animation-playbook、kaishan-pitch 等 20 个仓库；全量读 52 份正文后才发现老李七项锁、扬子单阶段硬边界、六组同名技能版本差异这些结构性信息
+- 根因：用技能自述的一句话当事实，没有读正文结构与硬规则，判断层级太浅
+- 修正：建导航前必须逐份读 SKILL.md 正文并提取：开工动作、锁/门控、子引擎分工、硬边界、同名版本差异；只读 description 不足以路由
+- 目标：SKILL.md + references/catalog.md
+- 证据：hack-scan/全量技能图谱.md 48 条 vs 旧 remote-library.md 15 仓
