@@ -100,6 +100,17 @@ python3 skills/skill-self-evolution/scripts/evolve.py status --root <.user_skill
 
 核心原则：**一次任务只认一个总控。**
 
+### 已裁定的硬规则：生成前一律停下等审核
+
+冲突一（生成前是否停下等确认）已由仓库所有者裁定，**无默认例外**：
+
+- 调用任何图片或视频生成工具**之前**，完整展示提示词与生成参数，然后**停下**，等明确审核通过才执行。
+- 生成后逐条交付，**等认可再生成下一个**，不连续批量自动出片。
+- 被路由技能自带的「直出」条款**一律作废**——`ai-drama-master-suite`（两个版本）、`video-master-suite`、`shortfilm-assembly-line`、`short-drama-director` 极速直出模式，其余方法论照用，直出条款剥离。
+- 唯一豁免：用户在**该轮对话中明确书面豁免**，只对该轮该批次生效，不延续。
+
+其余冲突（资产由谁出图、字幕转场、BGM 与 TTS）暂按保守默认执行，详见 [conflicts.md](skills/manju-skill-navigator/references/conflicts.md)。
+
 ## 目录结构
 
 ```
