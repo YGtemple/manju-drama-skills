@@ -1,0 +1,47 @@
+---
+name: manju-drama-skills
+display_name: "漫剧技能包"
+description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和四个专项技能里。
+---
+
+# 漫剧技能包（入口）
+
+这是**包入口**，不是第六个能力。它只做三件事：告诉你包里有什么、确认装在哪、把活转给对的人。
+
+## 包里有什么
+
+| 中文名 | 调用名 | 干什么 |
+|---|---|---|
+| 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
+| 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
+| 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
+| 抖音素材转公众号 | `douyin-to-wechat-material` | 参考片拆成观点/金句/角度/升华/钩子 |
+| 技能自我进化 | `skill-self-evolution` | 每次执行后沉淀规则，越用越准 |
+
+安装位置：`%LOCALAPPDATA%\Doubao\User Data\Profile 1\.doubao\agent_mode\workspace\.user_skills\`
+GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐目录对应）
+
+## 怎么用
+
+**一句话开工**：直接说你要做什么，我在下面挑一条路。
+
+| 你说 | 走哪 |
+|---|---|
+| 想做一条片子 / 不知道从哪开始 | `manju-skill-navigator` → 判产线给链 |
+| 已有剧本，要拆分镜 | `manju-storyboard` |
+| 人物表情假、一上来就哭 | `performance-prompt-director` |
+| 发我一条抖音，想写成公众号 | `douyin-to-wechat-material` |
+| 这条做得不错，记下来 | `skill-self-evolution` |
+
+**要看全量地图**：`manju-skill-navigator` 里有 52 份技能入口的档案，含 GitHub 上 18 个仓库的技能。
+
+## 三条不变的规矩
+
+1. **生成前停下**：出图或出视频前完整展示提示词与参数，等你明确通过再执行；生成后逐条交付。
+2. **本地没有就读 GitHub**：导航自带 `fetch_remote_skill.py`，探测本地 → 未命中按 raw/API 取远程。
+3. **一次只用一个总控**：老李、扬子、video-master-suite、即梦、红色流水线、逐梦剪辑，选一条走到底。
+
+## 边界
+
+- 本文件**不含任何创作规则**，不要在这里找分镜格式或表演方法——去对应技能。
+- 不复制导航的判断逻辑，避免两处规则打架。导航改了，这里只维护成员表。
