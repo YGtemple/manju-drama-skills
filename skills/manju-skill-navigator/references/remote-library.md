@@ -33,6 +33,9 @@
 | `oral-script-gen` | 口播脚本与视频生成器 | 0（Node 工程） | 18 文件 |
 | `ai-film-production` | 影视生产方法论实录 | 0（案例库） | 8 文件 |
 | `muse-video-toolkit` | Muse 工具链导航 | 0（仅 README） | 1 文件 |
+| `baotou-dialect-film` | 包头方言 AIGC 宣传片策划与剧本库 | 0（策划库） | 4 剧本方向 + 58 选题，HTML |
+| `kaishan-pitch` | 《开山》AI 制片路演提案 | 0（提案） | 1 文件 |
+| `code-animation-playbook` | 代码动画渲染工程 | 0（JS/Python） | `render.js` 46 KB |
 
 ## 一、漫剧老李套装（11 技能）
 
@@ -269,15 +272,32 @@ ASR 拿带时间戳台词 + scdet 拿镜头边界，合成剧本骨架；画面�
 - **`weihua-skill-pipeline`**：七阶段生产工程实现，每节点提示词由可替换技能文件装配，语言模型与图片视频通道分离，密钥自带。
 - **`oral-script-gen`**：抖音家庭情感口播脚本与竖屏视频生成器，Node 工程。时间轴、TTS、字幕、分镜、FFmpeg 渲染，19 项回归测试。
 - **`muse-video-toolkit`**：Muse 视频创作工具链导航（动效、3D、粒子、字幕、配乐、成片资源），整理自 @wuyi_ai，仅 README。
+- **`baotou-dialect-film`**：包头三种方言 AIGC 宣传片策划档案。含项目总览与版本决策（四版对比与选择流程）、立项书（背景/分镜/美术资产/提示词/排期/验收）、宣传片执行规范（商标规避、调色、幽默边界、AIGC 负面词）、剧情版逐镜剧本与配音脚本，外加 58 个城市文化选题。**是「方言+城市记忆」题材的现成策划模板**，明确标注为策划档案、不代表已发布。
+- **`kaishan-pitch`**：《开山》1024 切磋大会路演 · 全流程 AI 制片能力提案。**对外讲能力时的叙事样本**。
+- **`code-animation-playbook`**：把代码序列渲成视频——语法高亮、布局、时间由音频 cue sheet 驱动，`render.js` 46 KB，JS + Python。与 `pure-code-animation` 同类但独立实现，**要改渲染细节时看它的源码，要成片流程用 `pure-code-animation`**。
+
+## 六之二、账号全量边界
+
+YGtemple 名下公开仓库共 **72 个**。纳入漫剧链的是上表 18 个；其余分布在学术技能、Web 工具、个人工程等方向，**与漫剧制作无关，不进本导航路由**。需要时按仓库名单独取，不要假设它们属于本技能包。
 
 ## 拉取方式
 
-```bash
-# 单个技能
-gh api repos/YGtemple/<仓库>/contents/<路径>/SKILL.md --jq .content | base64 -d
+**本机没有 `gh`**，用导航自带脚本（纯标准库，不依赖 gh / git / token）：
 
-# 整仓库（含 references 与 scripts，推荐）
-git clone https://github.com/YGtemple/<仓库>.git
+```bash
+# 看全部索引
+py -3 scripts/fetch_remote_skill.py --list
+
+# 单个技能（先探本地，命中不联网）
+py -3 scripts/fetch_remote_skill.py --name short-drama-director
+
+# 指定仓库
+py -3 scripts/fetch_remote_skill.py --name sd-qc-engine --repo manju-laoli-skill
+
+# 套装整仓（推荐）
+py -3 scripts/fetch_remote_skill.py --repo video-skills-collection --all
 ```
 
-套装类（漫剧老李、扬子）**必须整仓库拉取**，子技能大量引用同仓库的 references 与 scripts，只取 SKILL.md 会缺规则与机检脚本。
+套装类（漫剧老李、扬子、video-skills-collection）**必须整仓库拉取**，子技能大量引用同仓库的 references 与 scripts，只取 SKILL.md 会缺规则与机检脚本。
+
+需要 clone 时：`& "D:\应用\Git\cmd\git.exe" clone https://github.com/YGtemple/<仓库>.git`（本机 git 不在 PATH 默认位置）。
