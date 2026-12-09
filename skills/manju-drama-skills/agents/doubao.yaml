@@ -1,0 +1,7 @@
+interface:
+  display_name: "漫剧技能包"
+  short_description: "五个漫剧技能的统一入口，调起后自动转导航"
+  default_prompt: "使用 $manju-drama-skills 开始……"
+
+policy:
+  allow_implicit_invocation: true
