@@ -28,6 +28,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 想知道底层为什么这么拍 | 九条电影语法：轴线/跟焦/手持分级/后撤/静镜/景深/吞噬/甩镜/尺度 | `references/cinema-grammar.md` |
 | 要从零做一条片子 | 五步流程：提示词三段 → 角色三视图 → 分镜 → 音效 → 配乐 | `references/production-workflow.md` |
 | 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
+| **要按音乐卡点切 / 台词太抒情 / 想知道这条赞数正不正常** | **BPM 切点算法 + 白描翻译表 + 水位坐标** | **`references/aigc-craft.md`** |
 | 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
 | 要复刻某导演/某片 | 调作者签名镜头，不做笼统模仿 | `references/auteur-signatures.md` |
 
@@ -84,6 +85,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/production-workflow.md` — **创作流程**：提示词三段、角色三视图设定卡、音效按秒写、配乐指定乐器
 - `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
 - `references/transitions.md` — 9 种转场与选择条件
+- `references/aigc-craft.md` — **AIGC 工艺**：BPM 切点算法（38 切/20 秒怎么来）、白描翻译表与判定句四骨架、赞数水位坐标、单条片子的三个生死点
 - `references/lighting.md` — 侧逆光/逆光/斑驳光等布光法与提示词要素
 - `references/color-grading.md` — 7 种情绪调性与完整提示词模板
 - `references/action-and-expression.md` — 4 类高燃打戏 + 微表情词表
