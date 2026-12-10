@@ -238,7 +238,7 @@ sd-real-engine   R1 写实克制、11 环动力链
 远程技能不在本机 `.user_skills` 里。顺序固定：
 
 1. **先探本地**：技能名匹配 `.user_skills` → 有就直接读，不联网。
-2. **本地没有**：跑 `python3 scripts/fetch_remote_skill.py --name <技能名>`。它按索引找候选仓库，用 GitHub API 定位 `SKILL.md`；目录名对不上时按 frontmatter 的 `name` 兜底（中文目录名如「剧本创作工作室」也能命中）。
+2. **本地没有**：跑 `py -3 scripts/fetch_remote_skill.py --name <技能名> --dest <本地B>\<技能名> --all`。它按索引找候选仓库，用 GitHub API 定位 `SKILL.md`；目录名对不上时按 frontmatter 的 `name` 兜底（中文目录名如「剧本创作工作室」也能命中）。**本包 8 个成员也在索引里**，第一顺位就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。API 限额用尽（匿名 60/h）时会自动退回 raw，只取得到入口 `SKILL.md`，此时要说明 references 还缺。
 3. **套装类整仓取**：`--repo <仓库名> --all`。老李、扬子、video-skills-collection 这类必须整仓，单取一份会缺 references。
 4. **取不到就如实说**：不假装技能可用，不凭记忆复述它的规则。告诉用户缺哪个仓库的哪份文件。
 

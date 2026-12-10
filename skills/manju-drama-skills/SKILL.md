@@ -1,7 +1,7 @@
 ---
 name: manju-drama-skills
 display_name: "漫剧技能包"
-description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和各专项技能里。
+description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和各专项技能里。链上要用到的成员技能如果本机没装，先探再当场从 GitHub 仓库取回，取不到才说缺什么，不跳过、不凭记忆代替。
 ---
 
 # 漫剧技能包
@@ -46,8 +46,32 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 ## 三条不变的规矩
 
 1. **生成前停下**：出图或出视频前完整展示提示词与参数，等你明确通过再执行；生成后逐条交付。
-2. **本地没有就读 GitHub**：导航自带 `fetch_remote_skill.py`，探测本地 → 未命中按 raw/API 取远程。
+2. **本地没有就自己去取**：见下一节，探 → 取 → 读，不许跳过、不许凭记忆代替。
 3. **一次只用一个总控**：老李、扬子、video-master-suite、即梦、红色流水线、逐梦剪辑，选一条走到底。
+
+## 用到的技能本地没有，就自己去取
+
+**硬规则：这条链要用哪个技能，先确认它在本机装好了；没有就当场从 GitHub 取回，取不到才告诉用户缺什么。绝不跳过，也绝不把凭记忆里的规则当成读过的规则。**
+
+三步，顺序不能换：
+
+```powershell
+# $NB = 本地B 技能根（agent 真正加载的那处）
+$NB = "$env:LOCALAPPDATA\Doubao\User Data\Profile 1\.doubao\agent_mode\workspace\.user_skills"
+
+# 1 探：返回「本地已有：…」就直接读；返回「本地没有」进第 2 步
+py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --probe shot-language-director
+
+# 2 取：--all 连 references 一起拿，缺了 references 的导演技能等于废的
+py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --name shot-language-director --dest "$NB\shot-language-director" --all
+
+# 3 读：取回后重新 Read 那个 SKILL.md 再动手
+```
+
+- 本包 8 个成员在索引里已登记，第一顺位仓库就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。
+- 索引外的技能（老李套装、扬子影视、video-skills-collection 等）用 `--list` 查名字，套装建议整仓库 clone。
+- `Doubao\skills` 里有、`.user_skills` 里没有，对 agent 依然等于没有——照样走上面三步。
+- 网络不通或索引里确实没有，就直说「X 本机没有，也没取到」，然后停下来问，不要用别的东西凑。
 
 ## 改完技能，两端都要落
 

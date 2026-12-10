@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""本地缺失时，从 GitHub 取回远程技能。
+r"""本地缺失时，从 GitHub 取回远程技能。
 
 用法（本机没有 python3 命令，一律用 py -3）：
   py -3 fetch_remote_skill.py --list                      列出索引（技能名 → 仓库）
@@ -13,6 +13,10 @@
 - 只用标准库，不依赖 gh、git 或 token。仓库是公开的，raw 与 api 均可匿名访问。
 - 先探本地，本地有就不联网。避免无谓请求与版本漂移。
 - 套装类技能必须 --all 或整仓库 clone，只取 SKILL.md 会缺 references 与 scripts。
+- 本包 8 个成员也在索引里（仓库同为 manju-drama-skills）。取回时把 --dest 指到
+  .user_skills/<名> 并带 --all —— 它们是套装，只拿 SKILL.md 会缺 references。
+- probe 只认"能加载的目录"（.user_skills、workspace\.skills）。Doubao\skills 不算，
+  那里有但 .user_skills 没有，对 agent 依然等于没有，仍会去远端取。
 """
 
 import argparse
@@ -28,6 +32,15 @@ OWNER = "YGtemple"
 
 # 技能名 → 候选仓库（按优先级）。同名多版本时首个为推荐版本。
 INDEX = {
+    # 本包自带成员（在 YGtemple/manju-drama-skills 的 skills/<名>/ 下）
+    "manju-drama-skills": ["manju-drama-skills"],
+    "manju-skill-navigator": ["manju-drama-skills"],
+    "manju-storyboard": ["manju-drama-skills"],
+    "shot-language-director": ["manju-drama-skills"],
+    "performance-prompt-director": ["manju-drama-skills"],
+    "short-story-hitlab": ["manju-drama-skills"],
+    "douyin-to-wechat-material": ["manju-drama-skills"],
+    "skill-self-evolution": ["manju-drama-skills"],
     # 漫剧老李套装（必须整仓库）
     "short-drama-director": ["manju-laoli-skill"],
     "sd-recon-engine": ["manju-laoli-skill"],
@@ -232,6 +245,12 @@ def fetch(repo, name, dest=None, want_all=False):
         fetch_raw(repo, name, dest)
         return
     print(f"[定位] {OWNER}/{repo}@{branch} → {d}/  （目录下 {len(files)} 个文件）", file=sys.stderr)
+    if not files:
+        # 目录列不出文件，最常见是匿名 API 限额（60/h）用尽。此时不能"成功写入 0 个文件"，
+        # 至少用 raw 把入口取回来，并明确告诉调用方 references 还缺。
+        print(f"[警告] {d or '/'} 列不出文件（多半是 GitHub API 限额用尽），改走 raw 只取入口 SKILL.md", file=sys.stderr)
+        _raw_one(repo, branch, f"{d}/SKILL.md" if d else "SKILL.md", dest)
+        return
     if repo in SUITES:
         print(f"[提示] {repo} 是套装，建议整仓库 clone：git clone --depth 1 https://github.com/{OWNER}/{repo}.git", file=sys.stderr)
     targets = files if (want_all or dest) else [f"{d}/SKILL.md" if d else "SKILL.md"]
@@ -286,6 +305,19 @@ def fetch_raw(repo, name, dest=None):
             print("[提示] 只取到 SKILL.md；references 与 scripts 需整仓库 clone。", file=sys.stderr)
             return
     raise SystemExit(f"raw 也找不到 {name}（{repo}）。请整仓库 clone。")
+
+
+def _raw_one(repo, branch, path, dest=None):
+    """只取一个文件。API 不可用时的兜底，仅够拿到 SKILL.md。"""
+    body = _get(_raw_url(repo, branch, path))
+    if dest:
+        os.makedirs(dest, exist_ok=True)
+        out = os.path.join(dest, "SKILL.md")
+        with open(out, "wb") as f:
+            f.write(body)
+        print(f"[完成] {out}（仅入口；references 与 scripts 未取，需 API 恢复后补 --all）", file=sys.stderr)
+    else:
+        sys.stdout.write(body.decode("utf-8", "replace"))
 
 
 def _raw_url(repo, branch, path):
