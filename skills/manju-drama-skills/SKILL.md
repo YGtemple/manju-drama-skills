@@ -14,7 +14,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 |---|---|---|
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
-| 镜头语言导演 | `shot-language-director` | 景别/机位/焦段/运镜/转场/布光/调色/打戏/微表情，把"要电影感"落成参数 |
+| 镜头语言导演 | `shot-language-director` | **默认导演模式**：说"要拍什么"，按场景给镜头串 + 风格搭配 + 逐镜参数 + 备选 + 风险；21 份文件，含电影语法、不拍脸、创作流程 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 抖音素材转公众号 | `douyin-to-wechat-material` | 参考片拆成观点/金句/角度/升华/钩子 |
 | 技能自我进化 | `skill-self-evolution` | 每次执行后沉淀规则，越用越准 |
