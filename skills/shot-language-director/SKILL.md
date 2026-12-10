@@ -21,11 +21,12 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
 | 人物脸总是崩 | 改成不拍脸：关键道具 + 肢体语言 + 手部特写 | `references/no-face-shots.md` |
 | 想知道底层为什么这么拍 | 九条电影语法：轴线/跟焦/手持分级/后撤/静镜/景深/吞噬/甩镜/尺度 | `references/cinema-grammar.md` |
+| 要从零做一条片子 | 五步流程：提示词三段 → 角色三视图 → 分镜 → 音效 → 配乐 | `references/production-workflow.md` |
 | 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
 | 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
 | 要复刻某导演/某片 | 调作者签名镜头，不做笼统模仿 | `references/auteur-signatures.md` |
 
-## 二、六条硬规则
+## 二、五条硬规则
 
 1. **一镜只写一件事**。AI 一次只生成几秒，逼它演完整过程必穿帮。想拍流程，就拆成高峰瞬间的短单镜头。
 2. **每个动作镜后跟一个反应镜**。没有反应镜，观众不知道这件事对他意味着什么，画面就"平"。
@@ -74,6 +75,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/prompt-anatomy.md` — **提示词解剖**：九条写法 + 填空模板 + 自检五问
 - `references/cinema-grammar.md` — **电影语法**：轴线/跟焦/手持三档/后撤揭示/静镜/景深/视角吞噬/甩镜/过肩建尺度
 - `references/no-face-shots.md` — **不拍脸的分镜法**：围绕道具找切入点，四种可抄镜头
+- `references/production-workflow.md` — **创作流程**：提示词三段、角色三视图设定卡、音效按秒写、配乐指定乐器
 - `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
 - `references/transitions.md` — 9 种转场与选择条件
 - `references/lighting.md` — 侧逆光/逆光/斑驳光等布光法与提示词要素
@@ -82,3 +84,12 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/editing-rhythm.md` — 高峰瞬间、时间遥控器、拼图法 vs 切蛋糕法
 - `references/emotion-to-shot.md` — 情绪→镜头反查表
 - `references/sources.md` — 知识来源与可追溯的视频清单
+
+## 七、边界
+
+本技能只解决**镜头语言**——景别、机位、焦段、运镜、光、色、转场、表演、流程。
+
+**题材逻辑不在这里。** 惊悚片怎么吓人、喜剧怎么抖包袱、科幻怎么建立世界观、悬疑怎么埋线，各是另一套创作逻辑，不能靠同一个技能包打所有题材。接到这类需求时，先用本技能把镜头写对，题材层面的结构另找对应技能，或者问用户要题材参考。
+
+判断依据：同一个"中近景固定机位"，放在恐怖片里是压迫，放在喜剧里是等待笑点——镜头一样，逻辑不同。
+
