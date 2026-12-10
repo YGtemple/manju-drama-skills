@@ -19,11 +19,13 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 一整场戏怎么排 | 按场景选镜头串：目击者/对峙/超能动作/角色登场/对话戏 | `references/scene-recipes.md` |
 | 要写分镜提示词 | 套九条解剖式写法（景别+焦段+材质句+微动作+声音+台词） | `references/prompt-anatomy.md` |
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
+| 人物脸总是崩 | 改成不拍脸：关键道具 + 肢体语言 + 手部特写 | `references/no-face-shots.md` |
+| 想知道底层为什么这么拍 | 九条电影语法：轴线/跟焦/手持分级/后撤/静镜/景深/吞噬/甩镜/尺度 | `references/cinema-grammar.md` |
 | 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
 | 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
 | 要复刻某导演/某片 | 调作者签名镜头，不做笼统模仿 | `references/auteur-signatures.md` |
 
-## 二、五条硬规则
+## 二、六条硬规则
 
 1. **一镜只写一件事**。AI 一次只生成几秒，逼它演完整过程必穿帮。想拍流程，就拆成高峰瞬间的短单镜头。
 2. **每个动作镜后跟一个反应镜**。没有反应镜，观众不知道这件事对他意味着什么，画面就"平"。
@@ -70,6 +72,8 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/shot-recipes.md` — **逐镜配方**：焦段/机位/运动/停止触发/收尾景别五件套，附八个实拍镜头原样拆解
 - `references/scene-recipes.md` — **场景镜头串**：目击者/对峙/超能动作/角色登场/对话戏五套整场排法
 - `references/prompt-anatomy.md` — **提示词解剖**：九条写法 + 填空模板 + 自检五问
+- `references/cinema-grammar.md` — **电影语法**：轴线/跟焦/手持三档/后撤揭示/静镜/景深/视角吞噬/甩镜/过肩建尺度
+- `references/no-face-shots.md` — **不拍脸的分镜法**：围绕道具找切入点，四种可抄镜头
 - `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
 - `references/transitions.md` — 9 种转场与选择条件
 - `references/lighting.md` — 侧逆光/逆光/斑驳光等布光法与提示词要素
