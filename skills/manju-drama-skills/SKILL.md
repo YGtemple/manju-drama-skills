@@ -45,6 +45,33 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 2. **本地没有就读 GitHub**：导航自带 `fetch_remote_skill.py`，探测本地 → 未命中按 raw/API 取远程。
 3. **一次只用一个总控**：老李、扬子、video-master-suite、即梦、红色流水线、逐梦剪辑，选一条走到底。
 
+## 改完技能，两端都要落
+
+**规则：每次改动任何一个成员技能，本地目录和 GitHub 仓库必须同时是最新的，只落一边不算完成。**
+
+两边分别是：
+
+- 本地：`%LOCALAPPDATA%\Doubao\User Data\Profile 1\.doubao\agent_mode\workspace\.user_skills\<技能名>\`
+- 仓库：`YGtemple/manju-drama-skills` → `skills/<技能名>/`
+
+仓库根目录带同步脚本，不要手抄：
+
+```powershell
+# 改完技能之后：本地 -> 仓库，并提交推送
+.\scripts\sync-skills.ps1 -Skill shot-language-director -FromLocal -Push
+
+# 一次同步全部
+.\scripts\sync-skills.ps1 -FromLocal -Push
+
+# 换机 / 本地被清空：仓库 -> 本地
+.\scripts\sync-skills.ps1
+
+# 只体检，不写入
+.\scripts\sync-skills.ps1 -Check
+```
+
+脚本按**去掉行尾 \r 之后的 MD5** 比对，所以 CRLF/LF 差异不会被误报成改动。`-Check` 输出全 OK 才算两端一致。
+
 ## 边界
 
 - 本文件**不含任何创作规则**，不要在这里找分镜格式或表演方法——去对应技能。
