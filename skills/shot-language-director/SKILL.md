@@ -59,6 +59,8 @@ python3 scripts/build_shot_prompt.py --demo
 python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 ```
 
+`--lang en` 只把景别/机位/运镜等**锚点词**译成英文（模型对英文机位词更敏感），长句仍保留原文，这是故意的——中文长句给模型，英文锚点给参数。
+
 ## 六、参考文件
 
 - `references/shot-vocabulary.md` — 20 个镜头词 + 景别/机位/焦段/构图对照
