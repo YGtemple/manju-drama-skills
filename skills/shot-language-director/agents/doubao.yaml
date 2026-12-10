@@ -1,0 +1,7 @@
+interface:
+  display_name: "镜头语言导演"
+  short_description: "把剧本翻成景别机位运镜转场光影调色的可投喂提示词"
+  default_prompt: "使用 $shot-language-director 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

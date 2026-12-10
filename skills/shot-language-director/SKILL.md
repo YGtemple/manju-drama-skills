@@ -1,0 +1,73 @@
+---
+name: shot-language-director
+display_name: 镜头语言导演
+description: 把剧本、分镜或一句话需求，翻译成可投喂视频模型的镜头设计——景别/机位/焦段/构图/运镜/转场/光影/调色/打戏/微表情，并给出为什么这样拍。当用户说画面平淡、AI 感重、镜头不会设计、想复刻某导演风格、要运镜或转场或打光或调色提示词、要给漫剧写分镜时使用。
+---
+
+# 镜头语言导演
+
+把"想拍成什么样"变成"模型能照着生成的镜头参数"。输出必须能直接粘进提示词框。
+
+## 一、先判断走哪条路
+
+| 用户给的输入 | 走法 | 加载 |
+|---|---|---|
+| 一段剧本 / 剧情梗概 | 拆场 → 每场定景别节奏 → 逐镜给参数 | `references/shot-vocabulary.md` + `references/camera-moves.md` |
+| 一句情绪或画面描述 | 反向选镜头：先定情绪，再倒推景别与运镜 | `references/emotion-to-shot.md` |
+| 已有分镜，嫌平淡 | 查病灶（镜头雷同/无反应镜/无景别跳变）再改 | `references/editing-rhythm.md` |
+| 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
+| 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
+| 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
+| 要复刻某导演/某片 | 调作者签名镜头，不做笼统模仿 | `references/auteur-signatures.md` |
+
+## 二、五条硬规则
+
+1. **一镜只写一件事**。AI 一次只生成几秒，逼它演完整过程必穿帮。想拍流程，就拆成高峰瞬间的短单镜头。
+2. **每个动作镜后跟一个反应镜**。没有反应镜，观众不知道这件事对他意味着什么，画面就"平"。
+3. **景别必须有跳变**。相邻两镜景别相同就是剪辑断点；要么跳一级（中景→特写），要么换轴。
+4. **运镜必须有动机**。推近是为了逼近情绪，拉远是为了抽离或交代环境。写不出动机的运镜删掉。
+5. **光、色、颗粒成组给**。只写"电影感"等于没写；要写清主光方向、暗部色相、高光色相、颗粒规格。
+
+## 三、单镜输出格式（固定六字段，不许缺项）
+
+```
+镜号 · 时长
+景别 / 机位高度 / 焦段
+构图（主体在画面哪一格、前景遮挡、留白方向）
+运镜（起幅→落幅，速度，动机）
+光影（主光方向+色温，暗部色相，高光色相）
+画面描述（谁在做什么，动作到哪一帧停）
+衔接（接哪一镜，靠什么连接点）
+```
+
+漫剧/短剧交付时用表格；单条镜头试拍时用上面这段文本。
+
+## 四、标准工作流
+
+1. 读剧本，标出**情绪拐点**（人物态度变化的那一下）。
+2. 拐点前用中景/中近景铺，拐点用特写砸，拐点后用空镜或拉远收。
+3. 每场挑 1 个"主镜头"定调（低机位压迫 / 高机位渺小 / 平视中立），全场不换轴。
+4. 按六字段写满，再回头删掉所有"没有新信息"的过场镜。
+5. 自查三问：这场删掉一半镜头还讲得通吗？有没有连续两镜同景别？每个运镜说得出动机吗？
+
+## 五、脚本
+
+`scripts/build_shot_prompt.py` 把结构化字段拼成中英文提示词，避免手写漏项。
+
+```bash
+python3 scripts/build_shot_prompt.py --demo
+python3 scripts/build_shot_prompt.py --json shot.json --lang zh
+```
+
+## 六、参考文件
+
+- `references/shot-vocabulary.md` — 20 个镜头词 + 景别/机位/焦段/构图对照
+- `references/camera-moves.md` — 9 种运镜 + 6 种"让画面活起来"的运镜
+- `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
+- `references/transitions.md` — 9 种转场与选择条件
+- `references/lighting.md` — 侧逆光/逆光/斑驳光等布光法与提示词要素
+- `references/color-grading.md` — 7 种情绪调性与完整提示词模板
+- `references/action-and-expression.md` — 4 类高燃打戏 + 微表情词表
+- `references/editing-rhythm.md` — 高峰瞬间、时间遥控器、拼图法 vs 切蛋糕法
+- `references/emotion-to-shot.md` — 情绪→镜头反查表
+- `references/sources.md` — 知识来源与可追溯的视频清单
