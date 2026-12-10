@@ -1,7 +1,7 @@
 ---
 name: manju-drama-skills
 display_name: "漫剧技能包"
-description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和四个专项技能里。
+description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和各专项技能里。
 ---
 
 # 漫剧技能包
@@ -16,6 +16,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
 | 镜头语言导演 | `shot-language-director` | **默认导演模式**：说"要拍什么"，按场景给镜头串 + 风格搭配 + 逐镜参数 + 备选 + 风险；21 份文件，含电影语法、不拍脸、创作流程 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
+| 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
 | 抖音素材转公众号 | `douyin-to-wechat-material` | 参考片拆成观点/金句/角度/升华/钩子 |
 | 技能自我进化 | `skill-self-evolution` | 每次执行后沉淀规则，越用越准 |
 
@@ -32,6 +33,7 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 已有剧本，要拆分镜 | `manju-storyboard` |
 | 画面平淡、不知道镜头怎么摆 | `shot-language-director` |
 | 人物表情假、一上来就哭 | `performance-prompt-director` |
+| 不知道拍什么 / 标题没人点 / 2 分钟讲不完 | `short-story-hitlab` |
 | 发我一条抖音，想写成公众号 | `douyin-to-wechat-material` |
 | 这条做得不错，记下来 | `skill-self-evolution` |
 

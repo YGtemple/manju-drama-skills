@@ -1,0 +1,7 @@
+interface:
+  display_name: "小爆款实验室"
+  short_description: "2 分钟走心故事：选题卡、标题钩子、150 秒结构与系列化"
+  default_prompt: "使用 $short-story-hitlab 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
