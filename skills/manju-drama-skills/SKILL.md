@@ -43,22 +43,24 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 
 **硬规则：每进入一环，先 Read 那一环技能的 SKILL.md，读完再产出。远程技能先 `--probe` 探、本地没有再 `--name … --all` 取回（做法见后面「用到的技能本地没有」一节）。没读就写，等于编。**
 
-| 环 | 主技能 | 备选 / 远程 |
-|---|---|---|
-| 0 参考研究与选题 | `short-story-hitlab`（选题、标题六式、150 秒五段） | `douyin-to-wechat-material`（参考片拆五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
-| 1 故事与剧本 | 点名即梦 `jimeng-drama`；纯文本直接写 | `[远] sd-script-engine`（小说改编、分集、圆桌）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
-| 2 角色与场景资产（美术） | `doubao-creative-design` + `seedream-55`（角色卡、场景卡、道具图） | `[远] sd-asset-engine`（资产三清单 + 接线单）、`[远] script-asset-master`（场景/角色/道具三位一体提示词）、`[远] film-lira-assets`（阶段资产简报） |
-| 3 分镜 | `manju-storyboard`（六字段 + 连续性 + 机检） | `shot-language-director`（这场戏用什么镜头、风格怎么搭）、`[远] drama-storyboard-director`（竖屏短剧）、`[远] sd-storyboard-engine`（文戏故事板） |
-| 4 表演提示词 | `performance-prompt-director` | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
-| 5 生图 | `doubao-creative-design` | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
-| 6 生视频 | `doubao-creative-video` | `seedance-25`、`image_to_video`（图生视频）、`[远] sd-feed-engine`（分镜转投喂包） |
-| 7 声音 | `doubao-music-skill-moa` / `text_to_audio_plus` | `byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
-| 8 剪辑合成 | `jianying-create`（**必须本地电脑**，云电脑不可用） | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
-| 9 素材后处理 | `byted-mediakit-video` | `byted-mediakit-image`（去背景、瘦身、打码） |
-| 10 物料与发布 | `doubao-creative-design`（封面海报）、`douyin-to-wechat-material`（公众号） | `lark-doc`、`word`、`pdf`、`sheet`、`ppt`、`html` |
-| 11 复盘沉淀 | `skill-self-evolution` | `[远] ai-story-vault`（外部爆款情报） |
+| 环 | 主技能 | 交付什么 | 备选 / 远程 |
+|---|---|---|---|
+| 0 参考研究与选题 | `short-story-hitlab` | 赛道判定 + 标题（六式之一）+ 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
+| 1 故事与剧本 | 点名即梦 `jimeng-drama`；纯文本直接写 | 分集大纲 + 逐集剧本（`△` 动作 + 中英双行台词） | `[远] sd-script-engine`（改编分集）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
+| 2 角色与场景资产（美术） | `doubao-creative-design` + `seedream-55` | 带造型后缀的资产名清单 + 角色卡/场景卡/道具图 | `[远] sd-asset-engine`（资产三清单）、`[远] script-asset-master`（三位一体提示词）、`[远] film-lira-assets` |
+| 3 分镜 | `manju-storyboard` | 分镜组 + 组头三块 + 每镜六字段，时长精确加总 | `shot-language-director`（这场戏用什么镜头）、`[远] drama-storyboard-director`（竖屏短剧）、`[远] sd-storyboard-engine`（文戏故事板） |
+| 4 表演提示词 | `performance-prompt-director` | 【表演设定】【画面动作】+ 情绪曲线 + 剂量滑杆 | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
+| 5 生图 | `doubao-creative-design` | 主体+造型+动作+景别机位+光影+风格+负面 | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
+| 6 生视频 | `doubao-creative-video` | 逐镜提示词包（动作+运动+时长+首帧+约束） | `seedance-25`、`image_to_video`、`[远] sd-feed-engine`（分镜转投喂包） |
+| 7 声音 | `doubao-music-skill-moa` / `text_to_audio_plus` | BGM 段落表 / 拟音清单 / 配音文本 | `byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
+| 8 剪辑合成 | `jianying-create`（**必须本地电脑**） | 多轨工程 + 字幕 + 成片 | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
+| 9 素材后处理 | `byted-mediakit-video` | 去字幕/抠像/超清后的干净素材 | `byted-mediakit-image`（去背景、瘦身、打码） |
+| 10 物料与发布 | `doubao-creative-design`、`douyin-to-wechat-material` | 封面海报、公众号素材包 | `lark-doc`、`word`、`pdf`、`sheet`、`ppt`、`html` |
+| 11 复盘沉淀 | `skill-self-evolution` | 问题记录 → 同类满 3 条固化成规则 | `[远] ai-story-vault`（外部爆款情报） |
 
 `[远]` = 本机没装、在 GitHub `YGtemple` 下，按后面「用到的技能本地没有」三步取回再读。12 个环节不是必须全走，从用户当前所在环节切入。
+
+**想看每环「什么时候该进、交付的结构长什么样、用它省了什么、不用会怎样」**：读 [环节详解](references/stage-map.md)。12 环逐条写，每环都给了可对照验收的结构——分镜六字段、表演情绪曲线、生图七要素、生视频逐镜包都在里面，也包括提示词该怎么组织。
 
 **要看每环的细分条件**（这场戏该用什么机位、打戏归哪个引擎、竖屏还是横屏的颗粒度）：读 `manju-skill-navigator` 的 `references/pipeline.md`，那里是完整判定表。**本文件只做索引，不复制判定逻辑。**
 
