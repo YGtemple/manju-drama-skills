@@ -16,6 +16,8 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 一句情绪或画面描述 | 反向选镜头：先定情绪，再倒推景别与运镜 | `references/emotion-to-shot.md` |
 | 已有分镜，嫌平淡 | 查病灶（镜头雷同/无反应镜/无景别跳变）再改 | `references/editing-rhythm.md` |
 | 要能直接抄的镜头参数 | 用五件套配方：焦段/机位/运动/停止触发/收尾景别 | `references/shot-recipes.md` |
+| 一整场戏怎么排 | 按场景选镜头串：目击者/对峙/超能动作/角色登场/对话戏 | `references/scene-recipes.md` |
+| 要写分镜提示词 | 套九条解剖式写法（景别+焦段+材质句+微动作+声音+台词） | `references/prompt-anatomy.md` |
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
 | 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
 | 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
@@ -28,6 +30,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 3. **景别必须有跳变**。相邻两镜景别相同就是剪辑断点；要么跳一级（中景→特写），要么换轴。
 4. **运镜必须写"什么时候停"**。写 `运动 → 触发条件（人物停步/回头/入中景/落地）→ 收尾景别`，三样缺一模型就乱停。写不出动机的运镜删掉。具体填法见 `references/shot-recipes.md`。
 5. **光、色、颗粒成组给**。只写"电影感"等于没写；要写清主光方向、暗部色相、高光色相、颗粒规格。
+6. **每镜带一句材质要求**。写"皮肤必须具有真实毛孔、雀斑和自然纹理"，不写"皮肤真实"。这句单独成行，是反 AI 塑料脸的总开关。
 
 ## 三、单镜输出格式（固定六字段，不许缺项）
 
@@ -65,6 +68,8 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/shot-vocabulary.md` — 20 个镜头词 + 景别/机位/焦段/构图对照
 - `references/camera-moves.md` — 9 种运镜 + 7 种情绪命名运镜 + 组镜 + 作者签名
 - `references/shot-recipes.md` — **逐镜配方**：焦段/机位/运动/停止触发/收尾景别五件套，附八个实拍镜头原样拆解
+- `references/scene-recipes.md` — **场景镜头串**：目击者/对峙/超能动作/角色登场/对话戏五套整场排法
+- `references/prompt-anatomy.md` — **提示词解剖**：九条写法 + 填空模板 + 自检五问
 - `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
 - `references/transitions.md` — 9 种转场与选择条件
 - `references/lighting.md` — 侧逆光/逆光/斑驳光等布光法与提示词要素
