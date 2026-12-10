@@ -1,12 +1,12 @@
 ---
 name: manju-drama-skills
 display_name: "漫剧技能包"
-description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和各专项技能里。链上要用到的成员技能如果本机没装，先探再当场从 GitHub 仓库取回，取不到才说缺什么，不跳过、不凭记忆代替。
+description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可调起这套技能，或不知道本机装了哪几个漫剧技能、想确认安装位置、想用一句话直接开工时使用。它本身不做创作，只负责介绍成员、把任务转给漫剧技能导航（manju-skill-navigator）开始流程。真正的规则、产线与门控都在导航和各专项技能里。给了主题或素材时按 12 个环节指出该读哪个技能，剧本、美术资产、分镜、表演、生图、生视频各归其位，每进入一环先读该环节的 SKILL.md 再产出。链上要用到的技能如果本机没装，先探再当场从 GitHub 仓库取回，取不到才说缺什么，不跳过、不凭记忆代替。
 ---
 
 # 漫剧技能包
 
-这是**包入口**，不是第 N 个能力。它只做三件事：告诉你包里有什么、确认装在哪、把活转给对的人。
+这是**包入口**，不是第 N 个能力。它只做四件事：告诉你包里有什么、按环节指出该读哪个技能、确认装在哪、缺了怎么取。
 
 ## 包里有什么
 
@@ -27,19 +27,40 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 
 GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐目录对应）
 
-## 怎么用
+## 怎么用：先看手上有什么，再进对应环节
 
-**一句话开工**：直接说你要做什么，我在下面挑一条路。
-
-| 你说 | 走哪 |
+| 你手上有什么 | 从哪一环进 |
 |---|---|
-| 想做一条片子 / 不知道从哪开始 | `manju-skill-navigator` → 判产线给链 |
-| 已有剧本，要拆分镜 | `manju-storyboard` |
-| 画面平淡、不知道镜头怎么摆 | `shot-language-director` |
-| 人物表情假、一上来就哭 | `performance-prompt-director` |
-| 不知道拍什么 / 标题没人点 / 2 分钟讲不完 | `short-story-hitlab` |
-| 发我一条抖音，想写成公众号 | `douyin-to-wechat-material` |
-| 这条做得不错，记下来 | `skill-self-evolution` |
+| 只有一句话、一个主题 | 1 故事与剧本 |
+| 有小说、长文、别人的故事 | 1 故事与剧本（改编、分集） |
+| 不知道拍什么、标题没人点、2 分钟讲不完 | 0 选题与标题（`short-story-hitlab`） |
+| 有剧本、有台词 | 3 分镜 |
+| 有分镜稿 | 4 表演 → 5 生图 → 6 生视频 |
+| 只有一条参考视频，想学它怎么做 | 0 参考研究 → 抽帧反推 |
+| 有一堆素材要剪成片 | 8 剪辑合成 |
+
+## 0–11 共 12 个环节，每环对应哪个技能
+
+**硬规则：每进入一环，先 Read 那一环技能的 SKILL.md，读完再产出。远程技能先 `--probe` 探、本地没有再 `--name … --all` 取回（做法见后面「用到的技能本地没有」一节）。没读就写，等于编。**
+
+| 环 | 主技能 | 备选 / 远程 |
+|---|---|---|
+| 0 参考研究与选题 | `short-story-hitlab`（选题、标题六式、150 秒五段） | `douyin-to-wechat-material`（参考片拆五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
+| 1 故事与剧本 | 点名即梦 `jimeng-drama`；纯文本直接写 | `[远] sd-script-engine`（小说改编、分集、圆桌）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
+| 2 角色与场景资产（美术） | `doubao-creative-design` + `seedream-55`（角色卡、场景卡、道具图） | `[远] sd-asset-engine`（资产三清单 + 接线单）、`[远] script-asset-master`（场景/角色/道具三位一体提示词）、`[远] film-lira-assets`（阶段资产简报） |
+| 3 分镜 | `manju-storyboard`（六字段 + 连续性 + 机检） | `shot-language-director`（这场戏用什么镜头、风格怎么搭）、`[远] drama-storyboard-director`（竖屏短剧）、`[远] sd-storyboard-engine`（文戏故事板） |
+| 4 表演提示词 | `performance-prompt-director` | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
+| 5 生图 | `doubao-creative-design` | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
+| 6 生视频 | `doubao-creative-video` | `seedance-25`、`image_to_video`（图生视频）、`[远] sd-feed-engine`（分镜转投喂包） |
+| 7 声音 | `doubao-music-skill-moa` / `text_to_audio_plus` | `byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
+| 8 剪辑合成 | `jianying-create`（**必须本地电脑**，云电脑不可用） | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
+| 9 素材后处理 | `byted-mediakit-video` | `byted-mediakit-image`（去背景、瘦身、打码） |
+| 10 物料与发布 | `doubao-creative-design`（封面海报）、`douyin-to-wechat-material`（公众号） | `lark-doc`、`word`、`pdf`、`sheet`、`ppt`、`html` |
+| 11 复盘沉淀 | `skill-self-evolution` | `[远] ai-story-vault`（外部爆款情报） |
+
+`[远]` = 本机没装、在 GitHub `YGtemple` 下，按后面「用到的技能本地没有」三步取回再读。12 个环节不是必须全走，从用户当前所在环节切入。
+
+**要看每环的细分条件**（这场戏该用什么机位、打戏归哪个引擎、竖屏还是横屏的颗粒度）：读 `manju-skill-navigator` 的 `references/pipeline.md`，那里是完整判定表。**本文件只做索引，不复制判定逻辑。**
 
 **要看全量地图**：`manju-skill-navigator` 里有 52 份技能入口的档案，含 GitHub 上 18 个仓库的技能。
 
@@ -73,11 +94,11 @@ py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --name shot-lang
 - `Doubao\skills` 里有、`.user_skills` 里没有，对 agent 依然等于没有——照样走上面三步。
 - 网络不通或索引里确实没有，就直说「X 本机没有，也没取到」，然后停下来问，不要用别的东西凑。
 
-## 改完技能，两端都要落
+## 改完技能，三处都要落
 
-**规则：每次改动任何一个成员技能，本地目录和 GitHub 仓库必须同时是最新的，只落一边不算完成。**
+**规则：每次改动任何一个成员技能，两个本地目录和 GitHub 仓库必须同时是最新的，只落一边不算完成。**
 
-两边分别是：
+三处分别是：
 
 - **本地A（常用，可直接打开看）**：`%USERPROFILE%\Doubao\skills\<技能名>\`
 - **本地B（agent 工作目录）**：`%LOCALAPPDATA%\Doubao\User Data\Profile 1\.doubao\agent_mode\workspace\.user_skills\<技能名>\`
@@ -88,20 +109,20 @@ py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --name shot-lang
 仓库根目录带同步脚本，不要手抄：
 
 ```powershell
-# 改完技能之后：本地 -> 仓库，并提交推送
+# 改完技能之后：本地A -> 仓库，提交推送，再自动回灌本地B
 .\scripts\sync-skills.ps1 -Skill shot-language-director -FromLocal -Push
 
 # 一次同步全部
 .\scripts\sync-skills.ps1 -FromLocal -Push
 
-# 换机 / 本地被清空：仓库 -> 本地
+# 换机 / 本地被清空：仓库 -> 两个本地
 .\scripts\sync-skills.ps1
 
 # 只体检，不写入
 .\scripts\sync-skills.ps1 -Check
 ```
 
-脚本按**去掉行尾 \r 之后的 MD5** 比对，所以 CRLF/LF 差异不会被误报成改动。`-Check` 输出全 OK 才算两端一致。
+脚本按**去掉行尾 \r 之后的 MD5** 比对，所以 CRLF/LF 差异不会被误报成改动。`-Check` 输出「三端一致」才算完成。
 
 ## 边界
 
