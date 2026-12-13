@@ -1,6 +1,8 @@
 # 漫剧创作技能包 manju-drama-skills
 
-面向 AI 漫剧 / 短剧创作的五个 Agent Skill，覆盖**分镜撰写 → 表演提示词 → 技能路由 → 经验自进化**，外加抖音参考素材转公众号选题。
+**原创技能设计：YGtemple**
+
+面向 AI 漫剧与短剧创作的 9 个独立技能，涵盖选题、分镜、镜头语言、表演提示词、配音与字幕，也支持技能导航、经验复盘和公众号选题。
 
 全部技能已通过结构校验，可直接放进支持 Agent Skills 的运行时使用。
 
@@ -8,8 +10,12 @@
 
 | 技能 | 中文名 | 解决什么 |
 |---|---|---|
+| [`manju-drama-skills`](skills/manju-drama-skills/) | 漫剧技能包 | 统一入口，查看已安装的技能，按创作环节转交任务 |
+| [`short-story-hitlab`](skills/short-story-hitlab/) | 小爆款实验室 | 为两分钟故事短片设计选题、标题和分段节奏 |
 | [`manju-storyboard`](skills/manju-storyboard/) | 漫剧分镜撰写 | 分镜组 + 六字段工业格式，组内时长精确加总，十条连续性工艺，附校验脚本 |
+| [`shot-language-director`](skills/shot-language-director/) | 镜头语言导演 | 按场景设计镜头组合、逐镜参数和备选方案 |
 | [`performance-prompt-director`](skills/performance-prompt-director/) | 表演提示词导演 | 用真人导演讲戏的方法写表演提示词，解决零帧起手、情绪没过程、AI 感重 |
+| [`manju-voice-director`](skills/manju-voice-director/) | 配音与字幕导演 | 把情绪转成发声参数，规范角色名字条与对白字幕 |
 | [`manju-skill-navigator`](skills/manju-skill-navigator/) | 漫剧技能导航 | 100+ 技能的路由中枢，按题材/风格/环节匹配，并裁决跨技能硬约束冲突 |
 | [`skill-self-evolution`](skills/skill-self-evolution/) | 技能自我进化 | 每次执行后沉淀经验，同类问题满 3 条自动固化为规则 |
 | [`douyin-to-wechat-material`](skills/douyin-to-wechat-material/) | 抖音素材转公众号 | 把参考视频拆成观点/金句/展开角度/升华/钩子五件套 |
@@ -32,7 +38,7 @@ cp -r manju-drama-skills/skills/* <你的 workspace>/.user_skills/
 
 ### 一、分镜格式是可校验的，不是排版建议
 
-`manju-storyboard` 的格式来自一份真实生产稿（4 个分镜组 42 镜）的逆向还原。每镜六字段固定顺序：
+`manju-storyboard` 的每个镜头按固定顺序填写六个字段：
 
 ```
 【景别】【摄法】【元信息】【画面动作】【台词】【表演设定】
@@ -127,6 +133,6 @@ skills/<skill-name>/
 
 ## 说明
 
-- 分镜格式规范提炼自用户提供的生产稿；表演提示词方法论参考 @ROAYER 的公开对照实验；节奏量化参考 @编导昊 拆解的《油条两半》（导演翟硕 @蒙太神奇）。
-- 远程技能索引是对公开仓库的读取结果，技能版权归原作者所有，本包只做路由与边界说明，不复制其正文。
+- 参考资料：[分镜格式](skills/manju-storyboard/references/format-spec.md) · [表演实验](skills/performance-prompt-director/references/ab-test.md) · [节奏案例](skills/manju-skill-navigator/references/sources.md)
+- [远程技能索引](skills/manju-skill-navigator/references/remote-library.md) 仅用于路由与边界说明，所列技能版权归原作者所有。
 - 经验库中的记录均来自真实执行观察，不含推测。
