@@ -16,7 +16,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 |---|---|---|
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
-| 镜头语言导演 | `shot-language-director` | **默认导演模式**：说"要拍什么"，按场景给镜头串 + 风格搭配 + 逐镜参数 + 备选 + 风险；22 份文件，含电影语法、不拍脸、创作流程、AIGC 切点与白描 |
+| 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md` |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
@@ -52,10 +52,10 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 0 参考研究与选题 | `short-story-hitlab` | 赛道判定 + 标题（六式之一）+ 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
 | 1 故事与剧本 | 点名即梦 `jimeng-drama`；纯文本直接写 | 分集大纲 + 逐集剧本（`△` 动作 + 中英双行台词） | `[远] sd-script-engine`（改编分集）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
 | 2 角色与场景资产（美术） | `doubao-creative-design` + `seedream-55` | 带造型后缀的资产名清单 + 角色卡/场景卡/道具图 | `[远] sd-asset-engine`（资产三清单）、`[远] script-asset-master`（三位一体提示词）、`[远] film-lira-assets` |
-| 3 分镜 | `manju-storyboard` | 分镜组 + 组头三块 + 每镜六字段，时长精确加总 | `shot-language-director`（这场戏用什么镜头）、`[远] drama-storyboard-director`（竖屏短剧）、`[远] sd-storyboard-engine`（文戏故事板） |
+| 3 分镜 | `manju-storyboard` | 分镜组 + 组头三块 + 每镜六字段，时长精确加总 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
 | 4 表演提示词 | `performance-prompt-director` | 【表演设定】【画面动作】+ 情绪曲线 + 剂量滑杆 | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
 | 5 生图 | `doubao-creative-design` | 主体+造型+动作+景别机位+光影+风格+负面 | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
-| 6 生视频 | `doubao-creative-video` | 逐镜提示词包（动作+运动+时长+首帧+约束） | `seedance-25`、`image_to_video`、`[远] sd-feed-engine`（分镜转投喂包） |
+| 6 生视频 | `doubao-creative-video`；剧情短剧投喂稿加读 `shot-language-director/references/ai-video-feed-master.md` | 按生成模型容量组织的连续提示词包（素材槽位+情绪弧线+空间调度+动作台词+同期声+尾态+约束） | `seedance-25`、`image_to_video`、HappyWan/Wan 长单元、`[远] sd-feed-engine`（分镜转投喂包） |
 | 7 声音与字幕 | `manju-voice-director` | 情绪→发声参数的台词稿 + 声线分配 + 字幕规范清单 | `text_to_audio_plus` / `dreamina-canvas-cli`（出音）、`doubao-music-skill-moa`（BGM）、`byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
 | 8 剪辑合成 | `jianying-create`（**必须本地电脑**） | 多轨工程 + 字幕 + 成片 | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
 | 9 素材后处理 | `byted-mediakit-video` | 去字幕/抠像/超清后的干净素材 | `byted-mediakit-image`（去背景、瘦身、打码） |
