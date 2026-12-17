@@ -48,7 +48,7 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 |---|---|---|---|
 | 漫剧技能导航 | `manju-skill-navigator` | 选产线与技能链 | 最前 |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + 机检脚本 | 剧本后、生成前 |
-| 镜头语言导演 | `shot-language-director` | 镜头串、风格搭配、逐镜参数、备选与风险 | 分镜时、觉得画面平淡时 |
+| 镜头语言导演 | `shot-language-director` | 镜头串、风格搭配、逐镜参数、走位轴线、景别衔接、长单元投喂；可复制视频提示词先读 `references/ai-video-feed-master.md` | 分镜时、写 AI 视频投喂稿时、觉得画面平淡时 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量、动作必要性 | 填【表演设定】时 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线分配、字幕四条硬规范 | 配音与字幕环节 |
 | 小爆款实验室 | `short-story-hitlab` | 选题、标题六式、150 秒结构、系列化 | 还没想好拍什么时 |
