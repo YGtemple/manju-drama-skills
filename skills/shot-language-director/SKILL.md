@@ -1,7 +1,7 @@
 ---
 name: shot-language-director
 display_name: 镜头语言导演
-description: 把剧本、分镜或一句话需求，翻译成可投喂视频模型的镜头设计——景别/机位/焦段/构图/运镜/转场/光影/调色/打戏/微表情，并给出为什么这样拍。当用户说画面平淡、AI 感重、镜头不会设计、想复刻某导演风格、要运镜或转场或打光或调色提示词、要给漫剧写分镜时使用；也用于"这里该用什么镜头""什么风格合适""这段怎么拍才不假""打戏怎么才有重量"这类提问，会按场景给出镜头串、风格搭配、备选方案与风险提示。
+description: 把剧本、分镜或一句话需求，翻译成可投喂视频模型的镜头设计与完整生成提示词——景别/机位/焦段/构图/运镜/转场/光影/调色/色卡/材质/打戏/微表情/参考图绑定/生成段时长/尾帧衔接，并给出为什么这样拍。当用户要可直接复制到 HappyWan、Wan、Seedance、可灵、即梦等平台的视频提示词、分镜投喂稿、AI 短剧生成段，或说画面平淡、AI 感重、镜头不会设计、走位越轴、对话只会切脸、切镜不自然、运镜幅度小、时长拆得太碎、想复刻某导演风格、要运镜或转场或调色提示词、要给漫剧写分镜时使用；也用于"这里该用什么镜头""什么风格合适""这段怎么拍才不假""打戏怎么才有重量"这类提问。
 ---
 
 # 镜头语言导演
@@ -14,10 +14,13 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 
 只有用户明确要"查某个术语/某类运镜叫什么"时，才直接翻 `shot-vocabulary.md` / `camera-moves.md`。
 
+**凡是要“可直接复制去生成视频”的剧情提示词、投喂稿、生成段或分镜包，先读 `references/ai-video-feed-master.md`，再按它的路由读 `ai-dialogue-editing.md` 与 `shot-information-cut.md`；不要只凭本页摘要直接写。**
+
 ## 一、先判断走哪条路
 
 | 用户给的输入 | 走法 | 加载 |
 |---|---|---|
+| **可直接投喂的视频提示词 / AI 短剧生成段 / 分镜投喂包** | **先走投喂总入口：素材槽位、情绪弧线、三层空间、长单元时长、连续调度、尾态与禁区** | **`references/ai-video-feed-master.md`** |
 | **任何"我要拍 XX" / "这里用什么镜头" / "什么风格合适"** | **先走导演模式：五问 → 三段 → 反查表 → 固定输出格式** | **`references/director-mode.md`** |
 | 一段剧本 / 剧情梗概 | 拆场 → 每场定景别节奏 → 逐镜给参数 | `references/shot-vocabulary.md` + `references/camera-moves.md` |
 | 一句情绪或画面描述 | 反向选镜头：先定情绪，再倒推景别与运镜 | `references/emotion-to-shot.md` |
@@ -29,7 +32,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 要写分镜提示词 | 套九条解剖式写法（景别+焦段+材质句+微动作+声音+台词） | `references/prompt-anatomy.md` |
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
 | 人物脸总是崩 | 改成不拍脸：关键道具 + 肢体语言 + 手部特写 | `references/no-face-shots.md` |
-| 想知道底层为什么这么拍 | 九条电影语法：轴线/跟焦/手持分级/后撤/静镜/景深/吞噬/甩镜/尺度 | `references/cinema-grammar.md` |
+| 想知道底层为什么这么拍 | 九条电影语法：轴线/跟焦/手持分级/后撤揭示/静镜/景深/视角吞噬/甩镜/过肩建尺度 | `references/cinema-grammar.md` |
 | 要从零做一条片子 | 五步流程：提示词三段 → 角色三视图 → 分镜 → 音效 → 配乐 | `references/production-workflow.md` |
 | 要转场 | 按前后镜的"可连接点"选类型 | `references/transitions.md` |
 | **要按音乐卡点切 / 台词太抒情 / 想知道这条赞数正不正常** | **BPM 切点算法 + 白描翻译表 + 水位坐标** | **`references/aigc-craft.md`** |
@@ -78,6 +81,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 
 ## 六、参考文件
 
+- `references/ai-video-feed-master.md` — **AI 视频投喂总入口**：素材槽位、情绪弧线、三层空间、时长粒度、尾态接口、色调材质与交付清单
 - `references/director-mode.md` — **导演模式（默认入口）**：五问、三段结构、场景反查表、8 种风格选择表、固定输出格式
 - `references/shot-vocabulary.md` — 20 个镜头词 + 景别/机位/焦段/构图对照
 - `references/camera-moves.md` — 9 种运镜 + 7 种情绪命名运镜 + 组镜 + 作者签名
@@ -86,7 +90,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/ai-dialogue-editing.md` — **AI 短剧对话调度、走位轴线、情绪切点、跳切节奏与视频模型投喂格式**
 - `references/shot-information-cut.md` — **景别信息增量、五级景别递进、单元尾首接口与硬切匹配**
 - `references/prompt-anatomy.md` — **提示词解剖**：九条写法 + 填空模板 + 自检五问
-- `references/cinema-grammar.md` — **电影语法**：轴线/跟焦/手持三档/后撤/静镜/景深/视角吞噬/甩镜/过肩建尺度
+- `references/cinema-grammar.md` — **电影语法**：轴线/跟焦/手持三档/后撤揭示/静镜/景深/视角吞噬/甩镜/过肩建尺度
 - `references/no-face-shots.md` — **不拍脸的分镜法**：围绕道具找切入点，四种可抄镜头
 - `references/production-workflow.md` — **创作流程**：提示词三段、角色三视图设定卡、音效按秒写、配乐指定乐器
 - `references/auteur-signatures.md` — 斯皮尔伯格反应镜头、王家卫抽帧拖影、迈克尔贝环绕、希区柯克变焦、荷兰角等作者签名
