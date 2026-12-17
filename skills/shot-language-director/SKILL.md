@@ -25,6 +25,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 要能直接抄的镜头参数 | 用五件套配方：焦段/机位/运动/停止触发/收尾景别 | `references/shot-recipes.md` |
 | 一整场戏怎么排 | 按场景选镜头串：目击者/对峙/超能动作/角色登场/对话戏 | `references/scene-recipes.md` |
 | 走位/轴线/跳切/AI投喂 | 先排走位五要素与轴线，再按情绪反应、道具特写、跳切目的和模型容量拆段 | `references/ai-dialogue-editing.md` |
+| 景别重复/单元衔接 | 按信息增量选择景别递进，并用尾帧、动作、视线、道具和声音桥连接生成段 | `references/shot-information-cut.md` |
 | 要写分镜提示词 | 套九条解剖式写法（景别+焦段+材质句+微动作+声音+台词） | `references/prompt-anatomy.md` |
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
 | 人物脸总是崩 | 改成不拍脸：关键道具 + 肢体语言 + 手部特写 | `references/no-face-shots.md` |
@@ -83,6 +84,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/shot-recipes.md` — **逐镜配方**：焦段/机位/运动/停止触发/收尾景别五件套，附八个实拍镜头原样拆解
 - `references/scene-recipes.md` — **场景镜头串**：目击者/对峙/超能动作/角色登场/对话戏五套整场排法
 - `references/ai-dialogue-editing.md` — **AI 短剧对话调度、走位轴线、情绪切点、跳切节奏与视频模型投喂格式**
+- `references/shot-information-cut.md` — **景别信息增量、五级景别递进、单元尾首接口与硬切匹配**
 - `references/prompt-anatomy.md` — **提示词解剖**：九条写法 + 填空模板 + 自检五问
 - `references/cinema-grammar.md` — **电影语法**：轴线/跟焦/手持三档/后撤/静镜/景深/视角吞噬/甩镜/过肩建尺度
 - `references/no-face-shots.md` — **不拍脸的分镜法**：围绕道具找切入点，四种可抄镜头
