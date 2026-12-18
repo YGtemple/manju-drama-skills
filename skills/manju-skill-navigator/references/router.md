@@ -45,10 +45,14 @@
 
 ## 2 · 十四类意图的完整链
 
+> **★优先读（任何链都先读）**：写剧本/改编 → `film-creation-workflow/references/screenwriting.md`；拆分镜 → `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`；写转场/前后镜衔接 → `ai-storyboard-transitions`；提取资产/生图提示词 → `film-creation-workflow/references/assets.md`。这两个与别家冲突默认以它们为准；用户点名即梦/老李/扬子/山音等时按点名流程。
+
 ### 2.1 一句话 → 成片（从零）
 
 ```
 判定形态
+ → film-creation-workflow   个人编剧/分镜/资产习惯（先读对应 references）
+ → ai-storyboard-transitions 转场与前后镜衔接
  → [L1] short-drama-director 开工卡（7 项锁 + 画风锁）
  → sd-recon-engine       对标情报卡（十三项）
  → sd-script-engine      六阶段编剧链
@@ -79,7 +83,9 @@ seedance-novel-storyboard   （15 秒叙事单元，单镜≥2 秒，口型字�
 ### 2.3 有剧本 → 分镜
 
 ```
-manju-storyboard [本]        （要可交付、要机检时首选）
+film-creation-workflow/references/storyboard.md ★优先读（个人六字段写法）
+ → ai-storyboard-transitions ★优先读（转场/前后镜衔接）
+ → manju-storyboard [本]        （要可交付、要机检时首选）
   或 drama-storyboard-director（要平台范式时，先确认是独立版还是合集版）
   或 sd-storyboard-engine     （老李产线内）
  → check_storyboard.py 机检（自建技能自带）
