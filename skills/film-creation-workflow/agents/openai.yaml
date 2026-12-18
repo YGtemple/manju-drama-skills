@@ -1,0 +1,4 @@
+interface:
+  display_name: "影视创作习惯 · 编剧、分镜、资产"
+  short_description: "按既有创作习惯协作编剧、拆六字段分镜，并制作可复制的角色、场景和道具资产提示词"
+  default_prompt: "用 $film-creation-workflow 处理我给的素材。先按我指定的阶段推进，沿用已经确认的故事、风格和资产。"
