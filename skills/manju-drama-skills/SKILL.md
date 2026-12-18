@@ -16,7 +16,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 |---|---|---|
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
-| 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md` |
+| 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md`；角色外形/身材有实测写法 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
