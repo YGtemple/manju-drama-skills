@@ -40,12 +40,14 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 
 ---
 
-## 三、自建质量层（5 个，都已装在本机）
+## 三、自建质量层（10 个，都已装在本机；带 ★ 的两个优先读）
 
 **包入口**：`/manju-drama-skills`（中文名「漫剧技能包」）只做分发与成员清单，不含规则；想不起调用名时用它。
 
 | 中文名 | 英文目录名 | 干什么 | 插在哪 |
 |---|---|---|---|
+| **影视创作习惯 ★优先读** | `film-creation-workflow` | 编剧/改编、六字段分镜、角色/场景/道具资产与生图提示词（按工序读对应 references） | 编剧、分镜、资产三环最先 |
+| **AI分镜转场提示词助手 ★优先读** | `ai-storyboard-transitions` | 六字段分镜正文 + 六类转场（形状/构图/颜色/遮挡含黑场、动作/视线/甩镜/声音）+ 补图/视频提示词/剪辑切点 | 分镜与前后镜衔接最先 |
 | 漫剧技能导航 | `manju-skill-navigator` | 选产线与技能链 | 最前 |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + 机检脚本 | 剧本后、生成前 |
 | 镜头语言导演 | `shot-language-director` | 镜头串、风格搭配、逐镜参数、走位轴线、景别衔接、长单元投喂；可复制视频提示词先读 `references/ai-video-feed-master.md` | 分镜时、写 AI 视频投喂稿时、觉得画面平淡时 |
@@ -92,6 +94,7 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 
 ## 六、硬规则
 
+- **剧本/分镜/资产/转场：这两个优先读。** 写剧本或改编先读 `film-creation-workflow/references/screenwriting.md`；拆分镜先读 `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`；写转场或前后镜衔接先读 `ai-storyboard-transitions`；提取资产或生图提示词先读 `film-creation-workflow/references/assets.md`。读完再进其他自建/远程技能；发生冲突默认以这两个为准，用户点名其他工作流（即梦/老李/扬子/山音等）时按点名。
 - **生成前必须停下。** 出图或出视频前完整展示提示词与参数，停下等用户明确通过；生成后逐条交付、等认可再出下一个。任何技能自带的「直出 / 不看中间过程 / 只看成片」条款一律作废，只保留其余方法论。唯一豁免是用户在该轮明确书面豁免。
 - **本地没有就读 GitHub。** 先探 `.user_skills`，没有就跑 `py -3 scripts/fetch_remote_skill.py --name <技能>`；套装用 `--repo <仓库> --all`。取不到如实说，不凭记忆复述规则。
 - **不谎报可用性。** 未安装、环境不支持、连接器未授权，明说缺什么，不给跑不通的链。`doubao-creative-drama` 不存在，不要推荐。
@@ -113,4 +116,5 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 
 **变更记录**
 
+- 2026-12-18：新装 `film-creation-workflow`、`ai-storyboard-transitions`，列为自建质量层★优先读；剧本/分镜/资产/转场四类先读这两个再进别的技能。
 - 2026-12-09：按 52 份 SKILL.md 正文重写。新增 `catalog.md`（全量档案）、`suites.md`（六总控深读）、`sources.md`（素材谱系）；`router.md` 从「环节表」改为 15 条意图链；补 6 组同名技能版本差异。
