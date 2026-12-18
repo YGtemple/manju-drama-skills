@@ -38,6 +38,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | **要按音乐卡点切 / 台词太抒情 / 想知道这条赞数正不正常** | **BPM 切点算法 + 白描翻译表 + 水位坐标** | **`references/aigc-craft.md`** |
 | 打戏 / 人物脸假 | 走动作与表演分支 | `references/action-and-expression.md` |
 | 要复刻某导演/某片 | 调作者签名镜头，不做笼统模仿 | `references/auteur-signatures.md` |
+| 出人物 / 要做角色综合设定板 | 一张图里左特写 + 右正/侧/背三视图，写死版式与一致性 | `references/character-sheet.md` |
 | 要写角色外形 / 身材提示词（如想让角色丰满一点） | 用实测过的写法：版型 + 侧光，不堆英文词 | `references/character-appearance.md` |
 
 ## 二、五条硬规则
@@ -101,6 +102,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/color-grading.md` — 7 种情绪调性与完整提示词模板
 - `references/action-and-expression.md` — 4 类高燃打戏 + 微表情词表
 - `references/character-appearance.md` — **角色外形/身材提示词（实测版）**：8 组 aicost gpt-image 实测结果、强度排序、自然/明显/夸张三档模板、booru 标签哪些才真有效
+- `references/character-sheet.md` — **角色综合设定板**：一张图里左 1/3 肩部特写 + 右 2/3 正/侧/背三张全身，含可直接粘贴的提示词、3:2 参数、三处翻车点与验收清单
 - `references/editing-rhythm.md` — 高峰瞬间、时间遥控器、拼图法 vs 切蛋糕法
 - `references/emotion-to-shot.md` — 情绪→镜头反查表
 - `references/sources.md` — 知识来源与可追溯的视频清单
