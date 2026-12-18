@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI转场提示词助手"
+  short_description: "为六类分镜转场提供图片控制、视频提示词、剪辑切点与失败修正，适配指定平台"
+  default_prompt: "用 「AI分镜转场」 看我的前后场景，为一个转场写出可复制的提示词，标清图片用途、剪辑切点和生成后要检查的问题。"
+policy:
+  allow_implicit_invocation: true

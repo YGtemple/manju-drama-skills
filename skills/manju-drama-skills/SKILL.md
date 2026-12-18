@@ -22,6 +22,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
 | 抖音素材转公众号 | `douyin-to-wechat-material` | 参考片拆成观点/金句/角度/升华/钩子 |
 | 技能自我进化 | `skill-self-evolution` | 每次执行后沉淀规则，越用越准 |
+| AI分镜转场提示词助手 | `ai-storyboard-transitions` | 六字段分镜正文 + 六类转场（相似形状/构图/颜色/遮挡含黑场、动作/视线/甩镜/声音）+ 补图与视频提示词 + 平台适配与失败修正 |
 
 安装位置（两处都装，内容一致）：
 
@@ -41,6 +42,7 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 有分镜稿 | 4 表演 → 5 生图 → 6 生视频 |
 | 配音太假、角色声音分不出、字幕怎么放、角色出场要不要加名字条 | 7 声音与字幕 |
 | 只有一条参考视频，想学它怎么做 | 0 参考研究 → 抽帧反推 |
+| 要写转场、前后镜怎么接 | 3 分镜里的转场方案（`ai-storyboard-transitions`） |
 | 有一堆素材要剪成片 | 8 剪辑合成 |
 
 ## 0–11 共 12 个环节，每环对应哪个技能
@@ -52,7 +54,7 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 0 参考研究与选题 | `short-story-hitlab` | 赛道判定 + 标题（六式之一）+ 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
 | 1 故事与剧本 | 点名即梦 `jimeng-drama`；纯文本直接写 | 分集大纲 + 逐集剧本（`△` 动作 + 中英双行台词） | `[远] sd-script-engine`（改编分集）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
 | 2 角色与场景资产（美术） | `doubao-creative-design` + `seedream-55`；出人物设定读 `shot-language-director/references/character-sheet.md` | 带造型后缀的资产名清单 + 角色综合设定板（一张图：肩部特写 + 正/侧/背全身）/场景卡/道具图 | `[远] sd-asset-engine`（资产三清单）、`[远] script-asset-master`（三位一体提示词）、`[远] film-lira-assets` |
-| 3 分镜 | `manju-storyboard` | 分镜组 + 组头三块 + 每镜六字段，时长精确加总 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
+| 3 分镜 | `manju-storyboard`；转场与前后镜衔接用 `ai-storyboard-transitions` | 分镜组 + 组头三块 + 每镜六字段，时长精确加总；转场给图片用途、视频提示词与剪辑切点 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
 | 4 表演提示词 | `performance-prompt-director` | 【表演设定】【画面动作】+ 情绪曲线 + 剂量滑杆 | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
 | 5 生图 | `doubao-creative-design` | 主体+造型+动作+景别机位+光影+风格+负面 | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
 | 6 生视频 | `doubao-creative-video`；剧情短剧投喂稿加读 `shot-language-director/references/ai-video-feed-master.md` | 按生成模型容量组织的连续提示词包（素材槽位+情绪弧线+空间调度+动作台词+同期声+尾态+约束） | `seedance-25`、`image_to_video`、HappyWan/Wan 长单元、`[远] sd-feed-engine`（分镜转投喂包） |
