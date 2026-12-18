@@ -49,6 +49,7 @@
 
 | 条件 | 技能 |
 |---|---|
+| **★个人编剧习惯（优先读）** | `film-creation-workflow` → `references/screenwriting.md` | 先讨论风格/走向，确认后写正文；沿用项目命名与交付模板 |
 | 用户点名即梦 | `jimeng-drama`（story/setting、outline、逐集剧本，含项目目录规范） |
 | 未点名品牌，只要文本 | 直接写，无需专用技能；交付走 `lark-doc` 或 `word` |
 | 已有小说要改编 | 先读全文（`web_fetch` 分页读完 / 附件解析），再拆分集 |
@@ -69,6 +70,8 @@
 
 | 条件 | 技能 | 要点 |
 |---|---|---|
+| **★个人资产档案与生图提示词（优先读）** | `film-creation-workflow` → `references/assets.md` | 外观档案、逐条可复制提示词；出图前停下等确认 |
+| **★角色综合设定板（出人物时）** | `shot-language-director/references/character-sheet.md` | 一张图：左特写 + 右正/侧/背三视图，3:2 |
 | 点名即梦 | `jimeng-drama` | 一个造型一张角色卡，卡上直接生成图；节点 key `cast/<名>.<造型>` |
 | 通用图片生成 | `doubao-creative-design` | 角色卡、场景卡、道具图；透明底走专用去背景工具 |
 | 指定图片模型 5.5 | `seedream-55` | 固定 `seedream_5.5` |
@@ -86,7 +89,7 @@
 
 ## 3 分镜
 
-主技能：`manju-storyboard`（自建）。
+**★先读**：`film-creation-workflow/references/storyboard.md`（个人六字段写法）、`ai-storyboard-transitions`（转场与前后镜衔接）。主技能：`manju-storyboard`（自建，格式与机检）。
 
 流程：切情绪段落 → 定每组时长预算 → 写组头三块 → 逐镜六字段 → 连续性处理 → 跑 `check_storyboard.py` 校验。
 
