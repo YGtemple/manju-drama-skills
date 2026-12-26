@@ -32,6 +32,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
 | 抖音素材转公众号 | `douyin-to-wechat-material` | 参考片拆成观点/金句/角度/升华/钩子 |
+| 秋秋AI提示词库 | `manju-prompt-library` | **55 篇现成提示词模板**，分 8 个方向（小说/剧本/分镜/表演/美术/配乐/电商/小游戏）；先读其总目录，再只开命中的那篇；原文自带直出条款作废 |
 | 技能自我进化 | `skill-self-evolution` | 每次执行后沉淀规则，越用越准 |
 
 安装位置（两处都装，内容一致）：
@@ -77,6 +78,8 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 
 `[远]` = 本机没装、在 GitHub `YGtemple` 下，按后面「用到的技能本地没有」三步取回再读。12 个环节不是必须全走，从用户当前所在环节切入。
 
+**要现成提示词模板**（写剧本、打戏分镜、活人感表演、微表情、配乐 BGM、短剧封面、带货视频等缺一份可套用的长提示词）→ `manju-prompt-library`：先读它的 `references/00_总目录索引.md`，再只开命中的那一篇。它只出模板，格式与门控仍按本表优先读的技能和三条规矩走。
+
 **想看每环「什么时候该进、交付的结构长什么样、用它省了什么、不用会怎样」**：读 [环节详解](references/stage-map.md)。12 环逐条写，每环都给了可对照验收的结构——分镜六字段、表演情绪曲线、生图七要素、生视频逐镜包都在里面，也包括提示词该怎么组织。
 
 **要看每环的细分条件**（这场戏该用什么机位、打戏归哪个引擎、竖屏还是横屏的颗粒度）：读 `manju-skill-navigator` 的 `references/pipeline.md`，那里是完整判定表。**本文件只做索引，不复制判定逻辑。**
@@ -108,7 +111,7 @@ py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --name shot-lang
 # 3 读：取回后重新 Read 那个 SKILL.md 再动手
 ```
 
-- 本包 8 个成员在索引里已登记，第一顺位仓库就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。
+- 本包 12 个成员在索引里已登记，第一顺位仓库就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。
 - 索引外的技能（老李套装、扬子影视、video-skills-collection 等）用 `--list` 查名字，套装建议整仓库 clone。
 - `Doubao\skills` 里有、`.user_skills` 里没有，对 agent 依然等于没有——照样走上面三步。
 - 网络不通或索引里确实没有，就直说「X 本机没有，也没取到」，然后停下来问，不要用别的东西凑。

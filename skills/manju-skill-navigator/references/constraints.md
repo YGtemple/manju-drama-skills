@@ -90,7 +90,7 @@
 
 **内置可用**：`jimeng-drama`、`dreamina-canvas-cli`、`doubao-creative-video`、`doubao-creative-design`、`seedance-25`、`seedream-55`、`byted-mediakit-video/image/shared`、`jianying-create`、`doubao-music-skill-moa`、`douyin-content-skill`、`html`、`word`、`pdf`、`sheet`、`ppt`、`lark-doc`、`skill-creator-for-work`。
 
-**自建已装（5）**：`manju-skill-navigator`、`manju-storyboard`、`performance-prompt-director`、`douyin-to-wechat-material`、`skill-self-evolution`。
+**自建已装（11）**：`film-creation-workflow`、`ai-storyboard-transitions`、`manju-skill-navigator`、`manju-storyboard`、`shot-language-director`、`performance-prompt-director`、`manju-voice-director`、`short-story-hitlab`、`douyin-to-wechat-material`、`manju-prompt-library`、`skill-self-evolution`（外加包入口 `manju-drama-skills`，共 12 个目录）。
 
 **被引用但未安装**：`doubao-creative-drama`——说明文档里被指为剧情入口，实际目录不存在，**不要推荐**。
 

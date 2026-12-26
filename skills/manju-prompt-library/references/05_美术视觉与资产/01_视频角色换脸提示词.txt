@@ -1,0 +1,105 @@
+通用全平台标准换脸提示词
+
+以下标准模板适用于所有支持「参考视频 + 目标人脸参考图」的视频编辑与生成模型。将方括号 [ ] 内的占位符替换为实际素材标签与角色特征即可直接运行。
+
+1.1 中文标准版（直接复制使用）
+
+将 [原视频标签，如 @视频1] 中 [目标角色定位，如：身穿黑色西装的男主角] 的面部完整替换为 [人脸参考图标签，如 @图片1] 中人物的面部。严格保持参考图人物的骨相结构、五官比例、眼型鼻梁唇形、肤质特征及辨识度全程稳定一致，不发生身份漂移。完全继承原视频角色的头部转动角度、面部朝向、眼神焦点、眨眼频率、口型开合与细腻微表情变化。新面部自然融入原视频的环境光影、色温、明暗阴影过渡、景深虚化及胶片噪点，发际线、耳廓边缘与颈部肤色无缝衔接，杜绝贴图感与面具感。原视频中的发型、服装、肢体动作、手部交互、背景环境、机位构图与运镜轨迹保持100%不变，仅替换面部区域。
+
+1.2 英文标准版（适配国际主流模型与开源工作流）
+
+Replace the face of [target subject, e.g., the man in the black suit] in [source video tag, e.g., @Video1] with the exact facial identity of the person in [face reference tag, e.g., @Image1]. Strictly preserve the reference person's facial bone structure, eye shape, nose bridge, lip contour, skin texture, and unique identity consistently across every frame with zero identity drift. Faithfully transfer and synchronize all head poses, gaze directions, eye blinks, lip movements, and subtle micro-expressions from the source video. Seamlessly match the source video's lighting direction, color temperature, shadow falloff, depth of field, motion blur, and film grain, ensuring natural blending along the hairline, jawline, ears, and neck skin tone with no pasted-on mask look. Keep the original hairstyle, clothing, body posture, hand movements, background environment, framing, and camera movement completely unchanged.
+
+场景化进阶提示词模板库
+
+针对短剧、影视二创与 AI 漫剧中最常见的四类高难镜头，选用对应模板可显著降低重抽率。
+
+2.1 短剧特写与微表情锁脸版（情绪戏 / 对话戏专用）
+
+适用场景：中近景、大特写、哭戏、吵架、冷笑、台词口型同步等高情绪密度镜头。
+
+将 [原视频标签] 中 [角色描述] 的面部精准替换为 [人脸参考图标签] 的人物面容。全程高保真锁定参考人物的面部身份与真实皮肤纹理（保留自然毛孔与细腻肤质，杜绝过度磨皮塑料感）。毫秒级同步原视频中的台词口型开合、下颌咬合、眉眼挑动、眼角细纹、泪光反光与情绪微表情变化，眼神光位置严格对齐原视频主光源方向。下颌线、耳际、发际线及颈部过渡自然无色差，面部高光与阴影随头部晃动实时流动。除面部替换外，原视频的发型、服装、景深焦平面、背景与运镜完全保持原样。
+
+2.2 多人同框精准指定换脸版（防串脸专用）
+
+适用场景：双人对话、群戏、前景与背景多人物同框，防止模型把参考脸错误贴到配角身上。
+
+仅将 [原视频标签] 中位于 [画面方位，如：画面左侧前景]、[显著外观锚点，如：身穿米白色风衣、长发披肩的女性] 的面部替换为 [人脸参考图标签] 中的人物面部。画面中其余所有人物（包括 [其他角色特征，如：右侧穿深蓝衬衫的男性及背景路人]）的面部、五官、神态与动作必须100%保持原视频原貌，严禁身份混淆、特征污染或串脸。被替换角色严格继承原视频的头姿、眼神交流方向与口型动作，光影色温与同框人物保持同一空间光照逻辑。所有角色的服装、站位、肢体交互与场景背景完全不变。
+
+2.3 高难动态、大侧脸与遮挡强化版（动作戏 / 复杂光影专用）
+
+适用场景：快速转头、大角度侧脸、手部拂脸/捂嘴、佩戴眼镜、刘海遮挡、逆光、霓虹灯、雨夜或运动模糊镜头。
+
+将 [原视频标签] 中 [目标角色定位] 的面部替换为 [人脸参考图标签] 的人物面容。在大角度侧脸、低头仰头及快速转头过程中，保持参考人物的立体颅骨与侧颜轮廓（额头、鼻梁高度、下颌折角）三维结构一致，不发生五官错位、重影或塌陷。严格遵循原视频的前后遮挡关系：当 [遮挡物，如：手部动作、飘动刘海、眼镜框、前景物体] 经过面部前方时，遮挡物始终保持在面部之前，边缘锐利无穿模、无闪烁。面部受光实时响应原视频的 [光影类型，如：侧逆光轮廓光 / 闪烁霓虹冷暖光 / 暗光高噪点] 与运动模糊程度，原视频动作节奏、运镜与背景完全保持不变。
+
+2.4 真人参考视频驱动固定 AI 角色版（短剧 / AI 漫剧资产迁移）
+
+适用场景：用实拍参考视频的演技、动作和运镜，驱动固定原创 AI 角色或二次元/3D 漫剧角色。
+
+以 [原视频标签] 为表演与运镜参考，将画面中 [原视频角色定位] 的面部完整替换为 [固定角色参考图标签] 的角色面容，并按 [目标视觉风格，如：写实电影质感 / 2.5D 国风厚涂漫剧质感 / 精致3D渲染质感] 统一面部渲染风格。严格保持目标角色的核心面部辨识度与标志性特征（如 [眼瞳颜色、泪痣、眉形、脸型]），完整复刻原视频角色的头部姿态、眼神流转、表情张力与台词口型节奏。确保新面部与颈部头身比自然协调，光影方向与色彩氛围高度统一，其余服装、动作轨迹、场景构图与运镜完全忠实于原视频。
+
+主流视频平台语法速查表
+
+平台 / 模型 素材引用语法 提示词核心写法要点 高频避坑提醒
+
+Seedance 2.0 / 2.5 @视频1（原视频）
+
+@图片1（目标人脸） 开头直接写「将 @视频1 中[角色定位]的脸替换为 @图片1 的人物面部」，后接动作/光影/背景锁定指令。 避免冗长外貌词与参考图冲突；多人镜头必须写清「画面左/右 + 服装颜色」。
+
+可灵 Kling（O1 / 编辑） @Video1（原视频）
+
+@Image1（目标人脸） 明确区分「仅替换面部身份」与「保持原视频运动/运镜/光照不变」，英文或中英混写稳定性高。 不要新增原视频不存在的动作，否则易引发整体重绘导致背景变形。
+
+Vidu / 海螺 / 即梦 主体参考图 + 视频参考槽位 强调「主体人脸一致性」与「完全遵循参考视频的头姿、表情与光影」，篇幅控制在 120–200 字内。 提示词过长会稀释锁脸权重，优先保留身份锁定、遮挡处理与环境光融合。
+
+Runway / Wan 2.2 / VACE 英文 Prompt + 负向词 正向词聚焦 exact facial identity, synchronized micro-expressions, seamless lighting match。 开源模型务必搭配负向词，抑制 face distortion, mask effect, flickering hairline。
+
+智能换脸提示词生成器（AI System Prompt）
+
+将下方整段系统提示词复制给大模型（Gemini / ChatGPT / Claude），输入原视频描述与目标角色即可自动生成适配平台的精准换脸提示词与负向词。
+
+你是一位资深 AI 影视后期与视频生成提示词架构师，专精于视频角色换脸（Video Character Face Replacement）与跨帧身份一致性控制。
+
+任务：根据用户提供的【原视频画面描述】、【目标换脸角色特征/参考图说明】及【目标使用平台】，输出可直接复制运行的精准换脸提示词，确保高保真锁脸、微表情同步、光影融合且零穿帮。
+
+核心撰写铁律：
+
+精准锚定目标：明确界定原视频中被替换角色的方位、服装或动作特征；若为多人镜头，显式声明其余人物100%不变，严防串脸。
+身份绝对锁定：强调保持参考人物骨相、五官比例与真实肤质全程一致，不随转头、景别切换发生身份漂移。
+表演与口型继承：强制继承原视频的头姿、眼神焦点、眨眼、口型与微表情，不擅自改写表演节奏。
+光影与边缘融合：针对原视频光线（逆光/霓虹/暗光/日光）与镜头质感（景深/运动模糊/胶片颗粒）写明融合要求，重点约束发际线、耳廓与颈部肤色过渡。
+严禁连带篡改：锁定原视频的发型、服装、肢体、遮挡层级、背景与运镜轨迹完全不变。
+
+输出格式：（1）适配平台的中文直出提示词（已含 @视频1/@图片1 或对应平台标签）；（2）适配平台的英文直出提示词；（3）针对该镜头风险定制的 8–12 个英文负向约束词；（4）2–3 条最关键的实操防穿帮建议。收到后请确认就绪，并让我输入素材信息。
+
+高频崩坏排查与定向修复词库
+
+出现局部穿帮时无需重写，直接将对应「定向修复词」追加到原提示词末尾即可快速修正。
+
+穿帮症状 常见诱因 中文定向修复词（追加末尾） 英文定向修复词（追加末尾）
+
+贴图感 / 面具感 / 脖子色差 光影未对齐环境光，边缘融合过硬 面部肤色与颈部、耳廓自然过渡无分界线，匹配原视频环境光色温、阴影软硬度与胶片噪点，杜绝贴图感 seamless skin tone transition between face and neck, exact ambient lighting match, natural film grain, no mask look
+
+身份漂移（越往后越不像） 镜头较长或景别变化，锁脸权重衰减 全程严格锁定参考人物的颅骨骨相、眉眼距、鼻梁与唇形特征，跨帧保持身份一致，绝不向原演员容貌回弹 strict identity lock across all frames, consistent facial bone structure throughout clip, zero drift toward source actor
+
+口型僵硬 / 眼神呆滞 换脸权重过高，压制原视频微表情 完整保留原视频嘴唇开合细节、说话口型同步、自然眨眼与眼波流转，眼神光随光源自然反光，杜绝死鱼眼 faithful lip-sync and mouth articulation, natural eye blinks, dynamic catchlights aligned with key light, lively micro-expressions
+
+大侧脸 / 转头五官错位 仅给正面参考图，缺三维结构约束 头部转动及侧脸瞬间保持五官三维透视与立体结构准确，鼻梁与下颌轮廓连贯顺滑，无扭曲重影 anatomically accurate 3D facial geometry during head turns and profile angles, stable nose and jawline perspective, no warping
+
+发际线闪烁 / 眼镜手部穿模 遮挡物层级混乱，边缘帧间不稳定 严格维持前景遮挡层级，飘动刘海、眼镜框与手部动作自然覆盖在面部前方，发际线与鬓角帧间稳定无闪烁 strict foreground occlusion preservation, hair strands, glasses, and hands cleanly pass in front of face, stable hairline
+
+多人串脸 / 服装背景被改 定位描述模糊，编辑范围溢出面部 仅限目标角色面部区域替换，严禁更改画面中其他人物容貌，锁定原视频服装、道具、背景与运镜100%不变 isolate face swap strictly to specified subject only, keep all other faces untouched, preserve original wardrobe and background 100%
+
+开源工作流通用负向约束词（Negative Prompt）
+
+在 Wan 2.2 / VACE / ComfyUI 或支持 Negative Prompt 的平台中，可直接附加以下通用防崩坏负向词：
+
+face distortion, identity drift, morphing face, pasted-on face, mask effect, unnatural skin smoothing, plastic skin, mismatched skin tone, visible seam at jawline or hairline, flickering hairline, crooked eyes, dead gaze, stiff lips, out-of-sync mouth, double face, ghosting artifacts, occlusion glitch, clothing alteration, background shift, swapped wrong person
+
+素材前置准备与合规要点
+
+目标人脸参考图标准：优先准备 1 张高清正面免冠图（支持多图参考的平台追加 1 张 45° 半侧脸图，可显著提升转头稳定性）；要求光线柔和均匀、无强阴影与遮挡、露出额头与下颌线，避免过度美颜导致骨相丢失。
+
+原视频预处理建议：若原视频过暗、严重逆光或分辨率低于 720p，建议先轻度提亮并做清晰度修复再送入换脸模型，能有效降低帧间闪烁与糊脸概率。
+
+合规与版权边界：在短剧、商单及公开发布内容中进行视频换脸时，请仅使用已获明确肖像授权的演员素材或原创 AI 虚拟角色资产，并按平台规范添加 AI 生成内容标识。

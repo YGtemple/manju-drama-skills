@@ -1,0 +1,402 @@
+第一章 写在前面：这份文档怎么用
+1.1 什么是「影视 BGM 提示词」
+
+影视 BGM（Background Music，背景配乐）与流行歌曲是两种完全不同的音乐产品。歌曲以「旋律—人声—副歌—记忆点」为中心，听众主动聆听；影视配乐以「服务画面、塑造时空、推动叙事、控制情绪」为中心，听众应当 感知到情绪，却不被音乐本身抢走注意力 。
+
+因此，给 AI 音乐生成器写影视 BGM 提示词，本质上不是「描述一首好听的歌」，而是 用文字完成一次配乐师オーダー（Commission Brief） ：你要同时交代清楚画面发生了什么、观众该被唤起什么情绪、用什么音色与和声来实现、音乐的能量如何随时间起伏、以及哪些东西绝对不能出现。
+
+一条合格的影视 BGM 提示词，至少同时命中以下五件事：
+
+1.2 适用范围与边界
+
+适用 ：短片、微电影、网剧、纪录片、广告片、宣传片、短视频、游戏过场动画、AI 视频配音、播客片头片尾、分镜预演（Animatic）临时配乐。
+
+不适用或需谨慎 ：
+
+需要精确对位到单帧的复杂动作音效设计（Hit Point 仍建议后期用 DAW 手动对齐或叠加 Foley/SFX）。 需要严格主题动机（Leitmotif）贯穿全片且多次变奏的长片配乐——AI 生成器对长时程动机的保持能力有限，建议先生成核心动机片段，再以该片段作参考音频做续写/变奏。 商用发行前的版权确认：不同平台对生成内容的商用授权条款不同，务必在使用前核查当时有效的服务协议；本手册不提供法律意见。
+1.3 AI 音乐生成器的「听懂逻辑」
+
+尽管各平台模型不同，但对提示词的处理大体遵循四条共性规律：
+
+风格标签优先于叙事描述 。模型在训练时大量接触的是「orchestral cinematic」「dark ambient」「synthwave」这类标签，而不是「男主在雨夜决定复仇」这样的文学句子。所以 先给风格标签，再给画面语境 ，命中率显著更高。
+具体音符/乐器/技法比抽象形容词有效 。「紧张」不如「low string tremolo + pulsing cello ostinato + dissonant minor second」。「恢弘」不如「wide brass ensemble + timpani rolls + low choir + 90 BPM」。
+结构标记决定段落形态 。[Intro] [Build-up] [Drop] [Outro] [Instrumental] [No Vocals] 等标记在多数平台会被识别为段落切换指令，是控制「不要一路平」的关键手段。
+长度存在甜蜜点 。过短（<20 词）缺乏约束、随机性大；过长（>250 词）在部分平台会被截断或稀释权重。标准建议 60–160 词 ，关键约束前置。
+
+核心心法 ：把提示词写成「配乐总监发给作曲家的工单」，而不是「发给诗人的命题作文」。少用「震撼人心」「直击灵魂」这类空词，多用可听见的物理描述。
+
+1.4 三段式使用流程
+
+第一步：定情绪坐标 → 主角是谁？情绪正负？强度 1–10？朝向什么变化？
+第二步：定音乐参数 → 风格标签 + 配器 + 调式 + BPM + 织体 + 动态
+第三步：定边界结构 → 段落结构 + 时长 + 负面提示词 + 落位方式
+
+以「雨夜，侦探在档案室发现关键证据」为例：
+
+情绪坐标： negative / 悬疑 / 强度 5→7 / 由压抑转向警觉 音乐参数： dark cinematic ambient + solo piano + low cello drone + muted brushed percussion / D minor / 72 BPM / 稀疏织体 边界结构： [Intro 0-8s sparse] [Build 8-20s pulse enters] [Hit at 20s] / 无鼓点爆发 / 无人声 / 无歌词 / 无 EDM 音色
+1.5 提示词长度的三档策略
+
+建议工作流 ：先用短提示词跑 3–4 个方向 → 锁定最接近的一条 → 扩展成标准提示词精修 → 需要结构转折时升级为分段长提示词。
+
+第二章 影视配乐的八大语法维度
+
+任何一条影视 BGM 提示词，都可以拆解为以下八个维度。掌握这套语法，你就不再需要「背提示词」，而是能针对任意画面 现场组装 。
+
+2.1 情绪维度：情绪坐标与强度分级
+
+情绪不要只写「悲伤」「紧张」，建议用**「主情绪 + 次情绪 + 强度 + 变化方向」**四元描述。
+
+情绪坐标表
+
+强度分级（1–10）与对应音乐手段
+
+变化方向标记 （在提示词末尾写明，比形容词更有用）：
+
+starts sparse, gradually builds to a full orchestral swell（由疏到密） starts intense, strips down to solo piano（由满到空） steady low tension with sudden sharp sting at the end（平稳中突刺） rises then resolves into warm major chord（由紧到释）
+2.2 配器维度：音色家族与组合逻辑
+
+配器决定「这是哪个世界」的声音。五大音色家族：
+
+组合逻辑三条经验法则 ：
+
+一件事只让一个声部主角发言 ：旋律给大提琴时，就不要再让小提琴抢主旋律，其余声部做织体。
+低频决定重量，高频决定空间 ：想「压得喘不过气」加 Sub Bass / 低音弦乐 / 定音鼓；想「空旷、疏离」加高频泛音、玻璃质感、长混响。
+混搭要有文化自洽 ：古琴 + 管风琴往往是灾难，但「古琴 + 低音弦乐 pad + 极轻电子颗粒」可以很高级。混搭时先定一个「主文明音色」，另一种只做 10–20% 的调味。
+2.3 调式与和声维度：情绪的底层代码
+
+同样是缓慢的钢琴，C 大调与 C 小调讲的两个故事完全不同。
+
+和声进行情绪速记 ：
+
+i – VI – III – VII（小调流行/史诗感，最常用） i – iv – VII – III（悲壮、推进） i – bII – bVII – i（弗里吉亚，压迫冲突） I – V – vi – IV（温暖、普适、怀旧） I – IV – I – V（神圣、古典、仪式） pedal point（持续低音不变、上方和声变化）→ 悬疑、蓄势、不可动摇的宿命感 ostinato（固定音型反复）→ 追逐、倒计时、偏执、机械感
+
+给 AI 的实操建议 ：直接写调式名 + 一两个和声关键词即可，例如 D minor, pedal point on D, slow harmonic rhythm, unresolved suspended chords。不必写完整和弦谱，模型反而更容易稳定执行。
+
+2.4 节奏与律动维度
+
+拍号选择 ：
+
+4/4：最稳，绝大多数场景 3/4：华尔兹，优雅、怀旧、旋转感，也可制造不安的圆舞曲式恐怖 6/8：摇曳、摇篮、行进、海洋感 5/4 7/8：不对称、踉跄、异样、心理失衡、现代悬疑 rubato / free time：无明确节拍，情绪独奏
+
+律动关键词 ：straight eighths（平稳八分）、syncopated（切分，机敏）、dotted rhythm（附点，行进/宿命）、gallop（奔跑感）、half-time（半速重拍，厚重压迫）、polyrhythm（复合节奏，复杂紧张）、no drums, pulse only（无鼓但有脉冲）。
+
+2.5 织体与密度维度
+
+织体（Texture）决定画面「空不空」：
+
+密度原则 ：画面信息量越大、对白越密，音乐织体越要 薄 。许多新手最大的错误，是给一段信息密集的对话配了满编弦乐，导致观感廉价且疲劳。
+
+2.6 动态与能量曲线
+
+动态是配乐的「呼吸」，也是区分「专业配乐」与「循环背景音」的分水岭。
+
+标准动态记号（可写进提示词）：ppp / pp / p / mp / mf / f / ff / fff、crescendo（渐强）、decrescendo（渐弱）、subito forte（突强）、calando（渐弱渐慢）、silence / drop to near silence（近乎静默）。
+
+五种通用能量曲线 （可直接套用）：
+
+1. 缓升型 ▁▂▃▄▅▆▇█ 铺垫 → 揭示 → 高潮（最常用，适合情绪推进）
+1. 山峰型 ▂▄▆█▆▄▂ 起 → 爆 → 收（适合单场戏、打斗、转折）
+1. 悬崖型 ▆▆▆▆▁▁▁ 持续压迫 → 骤然静默（适合震惊、死寂、反转后）
+1. 阶梯型 ▁▃▅▇ 每 8 秒加一层（适合调查、倒计时、集结）
+1. 波浪型 ▃▅▃▅▃▅ 往复呼吸（适合追逐、拉锯、对话张力）
+
+写法示例：dynamic arc: sparse piano intro, slow crescendo over 20s into full strings and timpani at 0:24, sudden cut to silence at 0:32。
+
+2.7 空间与声场
+
+空间感决定「镜头离多远」：
+
+混音关键词 ：wide stereo image（宽声场）、centered mono low end（低频居中）、dry and upfront（干声靠前）、reverb-heavy（混响浓重）、lo-fi / tape saturation（磁带质感）、clean modern mix（干净现代混音）。
+
+2.8 时间与结构
+
+影视 BGM 很少是「一首完整的曲子」，更多是 按镜头时长定制的段落 。写提示词时务必声明时长与段落：
+
+30 seconds, instrumental only, no vocals, structured as: 0-8s sparse intro / 8-20s build / 20-28s climax / 28-30s tail 15-second sting, single dramatic hit at 0:02, decay into low drone seamless loop, no fade in/out, steady groove for background
+
+同时注明是否要 seamless loop（无缝循环，适合长对话铺底）、clean fade out（干净收尾，适合镜头切黑）、hard cut（硬切，适合剪辑点）。
+
+第三章 提示词标准结构：从公式到模板
+3.1 九段式万能公式
+
+[风格标签] + [情绪与强度] + [场景/题材语境] + [配器] + [调式与和声]
+- [BPM 与律动] + [织体与动态曲线] + [空间与制作质感] + [结构与负面约束]
+
+按权重排序： 风格标签 > 情绪 > 配器 > 结构/负面约束 > 其他 。若平台有字数截断风险，把前四项放在最前面。
+
+3.2 英文标准模板（适配 Suno / Udio / Stable Audio）
+
+[Genre/Style] cinematic [sub-genre], [emotion + intensity level], for [scene context].
+[Instrumentation: lead + support + percussion], [key/mode], [harmonic device],
+[BPM] BPM, [time signature], [rhythmic feel].
+[Texture], [dynamic arc with timestamps], [space/mix character].
+Structure: [Intro] [Build] [Climax] [Outro]. Duration: [N] seconds.
+Instrumental only, no vocals, no lyrics, no spoken word, no EDM drops, no loop artifacts, clean ending.
+
+填好的示范（悬疑调查） ：
+
+Dark cinematic suspense score, tense and brooding, intensity 6/10, for a
+detective examining evidence in a rain-soaked archive at night. Solo low cello
+ostinato, muted piano, distant contrabass drone, brushed snare pulses, D minor,
+pedal point on D, unresolved suspended chords, 76 BPM, 4/4, slow steady pulse.
+Sparse layered texture, gradual crescendo from pp to mf over 20 seconds,
+close-mic intimate with subtle room reverb, tight low end.
+Structure: [Intro 0-6s sparse piano] [Build 6-18s cello pulse enters]
+[Peak 18-26s brushed percussion + swell] [Tail 26-30s decay to drone].
+30 seconds, instrumental only, no vocals, no lyrics, no drum kit explosion,
+no synthwave arpeggio, no abrupt cut.
+
+3.3 中文标准模板（适配 MiniMax Music / 可灵 / 即梦等国产模型）
+
+【风格】影视配乐 / [细分风格]，[情绪]（强度 [N]/10），适用于[场景描述]。
+【配器】主奏：[乐器]；铺底：[乐器]；节奏：[打击乐/无鼓]。
+【调性】[调式]，[和声手法]，[BPM] BPM，[拍号]，[律动]。
+【织体与动态】[稀疏/饱满/层层叠加]，[动态曲线描述]，[空间与混音质感]。
+【结构】[0-N秒：……] → [N-N秒：……] → [N-N秒：……]，总时长 [N] 秒。
+【约束】纯器乐，无人声，无歌词，无说唱，无电子舞曲鼓点，无突兀中断，干净收尾。
+
+填好的示范（古装离别） ：
+
+【风格】东方古装影视配乐，克制而哀婉（强度 5/10），适用于长亭送别、背影远去的镜头。
+【配器】主奏：二胡与古琴；铺底：低音弦乐长音与极轻尺八气声；节奏：无鼓，仅以稀疏木鱼轻点。
+【调性】D 羽调式（五声音阶），留白式悬置和声，62 BPM，4/4，散板自由律动。
+【织体与动态】极稀疏点状织体，由独奏古琴渐入二胡长音，中段轻微渐强后渐弱至只剩一记泛音，近距拾音、自然房间混响、温润磁带质感。
+【结构】0-8秒：古琴单音留白 → 8-20秒：二胡主题进入、弦乐铺底 → 20-30秒：逐层退去，尾音自然消散，总时长 30 秒。
+【约束】纯器乐，无人声，无歌词，无流行鼓组，无电子合成器，无戏剧性爆点，干净收尾。
+
+3.4 分段结构模板（控制起承转合）
+
+当镜头超过 25 秒或存在明确情绪转折时，用「分段时间轴」替代一段话：
+
+Cinematic [genre], [core emotion], [instrumentation], [key], [BPM].
+[00:00–00:08 | INTRO] Solo [instrument], pp, sparse, no percussion.
+[00:08–00:18 | BUILD] Add [layer 1] and [layer 2], steady pulse, mf, crescendo.
+[00:18–00:26 | CLIMAX] Full ensemble, [hit instrument], ff, peak intensity.
+[00:26–00:30 | OUTRO] Strip back to [instrument], decrescendo, clean resolve.
+Instrumental only, no vocals, no lyrics, no sudden cutoff, no looping seam.
+
+若平台不识别时间戳，改用 [Intro] [Verse] [Build] [Drop] [Outro] 标签；若平台两者都不识别，则拆成多条短提示词分段生成，再在剪辑软件中拼接。
+
+3.5 分镜绑定模板（Shot-to-Score）
+
+把「画面语言」翻译成「音乐语言」的对照表，可直接贴在分镜本旁边：
+
+绑定模板 ：
+
+[镜头编号] [时长] [画面一句话]
+情绪：[主情绪 + 强度 + 方向]
+音乐：[风格标签 | 配器 | 调式 | BPM | 织体 | 动态 | 空间]
+提示词：[组装后的完整提示词]
+落位：[起播点 / 重音点 / 结束点 / 是否循环]
+
+3.6 三个完整组装示范
+
+示范一：广告片·产品揭示（15 秒）
+
+Minimal modern cinematic score, elegant and anticipatory, intensity 4→8,
+for a luxury product reveal. Soft felt piano, warm analog pad, subtle
+high strings, single deep sub hit at reveal, F Lydian, 84 BPM, 4/4,
+clean half-time pulse. Sparse to layered, slow 8-second riser into one
+crisp downbeat at 0:10, then warm sustained resolution, wide polished
+stereo mix. Structure: [0-8s sparse piano + riser] [0:10s reveal hit]
+[0:10-15s warm chord tail]. 15 seconds, instrumental only, no vocals,
+no lyrics, no aggressive EDM drop, no cheap preset synth.
+
+示范二：纪录片·晨雾中的山林（30 秒）
+
+Ambient documentary score, serene and contemplative, intensity 2/10,
+for misty mountain forest at dawn. Solo acoustic guitar harmonics,
+soft wooden flute, distant string pad, faint birdsong texture, G major
+with suspended chords, 64 BPM, 6/8, gentle swaying feel. Airy open
+texture, almost no dynamic change, vast natural reverb, organic and
+unprocessed, wide stereo field. Structure: one continuous breath,
+slow fade in over 4s, steady throughout, natural fade out at 30s.
+Instrumental only, no vocals, no drums, no piano, no synthetic arpeggio,
+no crescendos or dramatic hits.
+
+示范三：心理惊悚·主角意识到被监视（20 秒）
+
+Psychological thriller score, claustrophobic and creeping dread,
+intensity 5→8, for a protagonist realizing they are being watched.
+Detuned solo violin harmonics, low bowed bass, pulsating sub-bass,
+sparse metallic ticking, C Phrygian, chromatic lower neighbor motion,
+no fixed BPM, free pulse around 54 BPM, irregular 5/4 phrasing.
+Thin high-frequency texture, tight boxed-in mix with low-pass filter,
+dry close mic with claustrophobic short reverb. Structure: [0-10s
+single detuned note + ticking] [10-18s sub-bass swells, slight crescendo]
+[18-20s sudden cut to silence]. 20 seconds, instrumental only, no vocals,
+no lyrics, no jump-scare brass, no horror cliches, no resolution.
+
+第四章 场景题材全库：可直接复制的成品提示词
+
+使用说明 ：每类提供三档——「短词」用于快速探方向，「标准词」用于正式出片，「长词/结构词」用于带转折的镜头。方括号内的中文为可调旋钮，替换即可衍生变体。英文词可直接投喂 Suno / Udio，中文词适配国产模型；两者逻辑一致，可混用。
+
+4.1 悬疑与推演（Suspense / Investigation）
+
+音乐定位 ：低频持续、悬置和声、脉冲推进； 不解决 比「好听」更重要。最忌讳写成完整旋律的歌曲。
+
+短词
+
+Dark cinematic suspense, low cello ostinato and muted piano, D minor, 76 BPM, sparse pulsing, unresolved tension, instrumental only, no vocals.
+
+标准词
+
+Dark cinematic suspense score, tense and calculating, intensity 6/10, for a
+detective piecing together clues in a dim office. Low cello ostinato, muted
+felt piano, contrabass drone, soft ticking percussion, D minor, pedal point
+on D, suspended chords that never resolve, 76 BPM, 4/4, steady heartbeat
+pulse. Sparse layered texture, slow crescendo from p to mf, dry close mic
+with tight room reverb. 30 seconds, instrumental only, no vocals, no lyrics,
+no heroic brass, no EDM drop, clean ending.
+
+长词 / 结构词（发现关键线索的瞬间）
+
+[0-8s | SUSPENSION] Low sustained contrabass drone, single muted piano notes, D minor, pp, no pulse.
+[8-18s | DEDUCTION] Add cello eighth-note ostinato and soft brushed snare, pedal point on D, slow crescendo, 80 BPM.
+[18-24s | REALIZATION] Sudden sharp string cluster hit, brief swell to ff, high violin tremolo.
+[24-30s | AFTERMATH] Everything drops to a single detuned piano note, decay into near silence.
+Dark cinematic thriller, instrumental only, no vocals, no lyrics, no melody hook, no resolution.
+
+调节旋钮 ：更「冷静智性」→ 加 minimal, woodwind, no percussion；更「迫近危险」→ 加 sub-bass, distorted textural noise, 5/4；更「赛博侦查」→ 加 granular synth, glitch ticks, analog arpeggio。
+
+4.2 惊悚与恐怖（Horror / Dread）
+
+音乐定位 ：不协和音程（小二度、三全音）、失谐、非律动、反常规音色。恐怖的本质是 违背预期 ，不要写成「阴森但好听的歌」。
+
+短词
+
+Dark horror drone, detuned bowed strings, dissonant cluster, sub-bass rumble, no rhythm, claustrophobic, instrumental only, no vocals.
+
+标准词
+
+Atmospheric psychological horror score, creeping dread, intensity 7/10, for
+a character alone in a decaying corridor. Detuned violin harmonics, bowed
+contrabass, low frequency sub rumble, sparse metallic scrapes, C Phrygian
+with minor-second clusters, no fixed meter, free drifting pulse around 48
+BPM. Thin brittle texture with sudden dense swells, tight claustrophobic
+mix, low-pass filtered, short boxy reverb, uncomfortable close-mic detail.
+20 seconds, instrumental only, no vocals, no choir, no jump-scare sting,
+no horror movie cliche, ends on unresolved tension.
+
+长词 / 结构词（门缓缓打开）
+
+[0-6s] Near silence, single bowed bass harmonic, faint room tone, pp.
+[6-14s] Layer detuned string cluster and slow rising sub-bass, microtonal slide, crescendo.
+[14-18s] One abrupt high metallic scrape + sub impact, ff, dry and harsh.
+[18-22s] Hard cut to dead silence, then a barely audible low drone tail.
+Horror soundscape, no melodic theme, no vocals, no drums, no church organ cliche.
+
+调节旋钮 ：更「灵异」→ glass harmonica, reversed piano, whispery granular texture；更「血腥写实」→ industrial noise, distorted cello, heavy sub；更「心理变态」→ music box, lullaby distorted, 3/4 warped waltz。
+
+4.3 动作、打斗与追逐（Action / Chase / Combat）
+
+音乐定位 ：强脉冲、切分打击、铜管短促重音、快速和声节奏。核心是 可剪辑的节拍网格 ，方便卡点。
+
+短词
+
+Cinematic action score, driving percussive pulse, brass stabs, strings ostinato, 138 BPM, E minor, aggressive, instrumental only, no vocals.
+
+标准词
+
+High-energy cinematic action score, urgent and relentless, intensity 8/10,
+for a rooftop chase at dusk. Staccato horn and trombone stabs, driving
+cello and bass ostinato, taiko and cinematic percussion, distorted low
+synth pulse, E minor, i-VI-VII harmony, 138 BPM, 4/4, galloping syncopated
+rhythm. Tight layered texture, steady high energy with 4-bar dynamic
+lifts, punchy modern mix, centered sub, wide stereo percussion. 30 seconds,
+instrumental only, no vocals, no lyrics, no melodic chorus, no dubstep,
+clean rhythmic ending for edit.
+
+长词 / 结构词（打斗升级到致命一击）
+
+[0-8s | PREPARE] Low strings pulse and ticking percussion, 130 BPM, mf, tight.
+[8-18s | ENGAGE] Full percussion enters, brass stabs on every 2 beats, rising intensity, 140 BPM.
+[18-24s | ESCALATE] Add high string tremolo and rapid ostinato, timpani rolls, ff, 148 BPM.
+[24-26s | HIT] Massive single orchestral + sub impact, brief silence after.
+[26-30s | EXIT] Low drone tail fading, no melodic resolution.
+Cinematic action, instrumental only, no vocals, no EDM drop, no vocal chops.
+
+调节旋钮 ：更「武侠」→ erhu,Chinese war drums,guzheng glissando,pentatonic；更「近身格斗」→ half-time heavy drums,industrial metallic hits,90 BPM；更「car chase」→ arpeggiated synth,revving sub,152 BPM,straight eighths。
+
+4.4 史诗、战争与宏大（Epic / War / Grandiose）
+
+音乐定位 ：全编制管弦、铜管主题、定音鼓、合唱垫底、宽阔混响。要有「地平线感」，别写成游戏 BGM 的循环段。
+
+短词
+
+Epic orchestral cinematic score, heroic brass theme, full strings, timpani, low choir, D minor, 92 BPM, vast and majestic, instrumental only, no vocals.
+
+标准词
+
+Grand epic orchestral score, solemn and heroic, intensity 8/10, for an army
+assembling before dawn over a vast valley. Wide brass ensemble carrying a
+noble theme, full string section, timpani rolls, low male choir pad, contrabass
+foundation, D minor moving to D major, i-VI-III-VII, 92 BPM, 4/4, broad
+dotted rhythm. Thick block chord texture with layered counterpoint, long
+arch crescendo over 30 seconds to ff, cathedral-scale reverb, wide stereo
+image, cinematic modern mix. 30 seconds, instrumental only, no lyrics, no
+solo vocalist, no electric guitar, no trailer-brass cliche, clean tail.
+
+长词 / 结构词（大军压境 → 冲锋）
+
+[0-10s | HORIZON] Low strings and distant horn call, pedal point on D, pp, vast reverb.
+[10-20s | GATHER] Timpani enters, brass theme stated, layered strings, mf→f, crescendo.
+[20-28s | CHARGE] Full orchestra + choir pad + rapid percussion, ff, 100 BPM, dotted rhythm.
+[28-32s | IMPACT] One colossal chord hit with low sub, natural decay.
+Epic orchestral, instrumental only, no vocals, no lyrics, no synth bass, no trailer whoosh.
+
+调节旋钮 ：更「悲壮」→ minor only, slow 72 BPM, grief-stricken cello, no major lift；更「东方帝王」→ Chinese war drums,suona,low brass, pentatonic；更「神话感」→ Lydian mode,celesta,wordless choir,glassy highs。
+
+4.5 爱情、浪漫与亲密（Romance / Intimacy）
+
+音乐定位 ：温暖中高频、呼吸感、柔化动态、避免密集打击。旋律可以稍iveled明确，但仍要「贴着画面」。
+
+短词
+
+Tender romantic cinematic score, solo piano and warm strings, F major, 72 BPM, gentle and intimate, instrumental only, no vocals.
+
+标准词
+
+Intimate romantic score, warm and tender, intensity 4/10, for two characters
+sharing a quiet moment by a window at dusk. Felt piano melody, warm legato
+violins, soft cello counterline, faint harp arpeggio, F major, I-V-vi-IV,
+72 BPM, 4/4, gentle breathing phrasing. Thin transparent texture, pp to mp
+with a small swell at midpoint then settle, close-mic warmth, subtle tape
+saturation, natural room reverb. 30 seconds, instrumental only, no vocals,
+no lyrics, no drums, no pop beat, no big cinematic climax.
+
+长词 / 结构词（靠近 → 相拥）
+
+[0-10s] Solo felt piano, sparse, rubato, pp, close and dry.
+[10-20s] Cello enters with answering phrase, warm strings pad blooms, mp.
+[20-28s] Gentle swell to full warm chord, harp glissando whisper, mf.
+[28-32s] Instruments recede, final piano chord decays naturally.
+Romantic chamber score, instrumental only, no vocals, no percussion, no synth pad.
+
+调节旋钮 ：更「青涩」→ acoustic guitar,celesta,higher register,86 BPM；更「克制成年」→ cello led,minor-major ambiguity,minimal,64 BPM；更「热烈」→ full strings,rising octave line,108 BPM,add light percussion。
+
+4.6 悲伤、离别与悼念（Grief / Farewell / Elegy）
+
+音乐定位 ：慢速、下行旋律、低音弦乐与大提琴、大量留白。 不要煽情堆砌 ，克制的高级感来自「少」。
+
+短词
+
+Sparse melancholic score, solo cello and felt piano, A minor, 56 BPM, slow and restrained, long reverb, instrumental only, no vocals.
+
+标准词
+
+Sparse elegiac cinematic score, quiet grief and restraint, intensity 3/10,
+for a farewell at an empty station. Solo cello carrying a descending melody,
+felt piano, low sustained string bed, A minor with Dorian color,
+i-VI-III, 56 BPM, 4/4, rubato phrasing. Very sparse texture with long
+silences between phrases, pp throughout with one small swell then fade,
+close-mic dry cello against distant hall reverb, warm analog tone. 30 seconds,
+instrumental only, no vocals, no lyrics, no drums, no tearjerker string
+swell, no major-key resolution.
+
+长词 / 结构词（目送背影消失）
+
+[0-8s] Single piano note, long decay, near silence, pp.
+[8-20s] Cello enters, slow descending line, low strings pad, p.
+[20-28s] One restrained crescendo to mp, then immediate decrescendo.
+[28-34s] Only piano remains, final unresolved minor ch

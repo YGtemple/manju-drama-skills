@@ -1,0 +1,7 @@
+interface:
+  display_name: "秋秋AI提示词库"
+  short_description: "55 篇原文提示词模板，按 8 个方向取用（剧本/分镜/表演/美术/配乐等）"
+  default_prompt: "使用 $manju-prompt-library 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

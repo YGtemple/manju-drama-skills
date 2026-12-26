@@ -13,7 +13,7 @@ r"""本地缺失时，从 GitHub 取回远程技能。
 - 只用标准库，不依赖 gh、git 或 token。仓库是公开的，raw 与 api 均可匿名访问。
 - 先探本地，本地有就不联网。避免无谓请求与版本漂移。
 - 套装类技能必须 --all 或整仓库 clone，只取 SKILL.md 会缺 references 与 scripts。
-- 本包 8 个成员也在索引里（仓库同为 manju-drama-skills）。取回时把 --dest 指到
+- 本包 12 个成员也在索引里（仓库同为 manju-drama-skills）。取回时把 --dest 指到
   .user_skills/<名> 并带 --all —— 它们是套装，只拿 SKILL.md 会缺 references。
 - probe 只认"能加载的目录"（.user_skills、workspace\.skills）。Doubao\skills 不算，
   那里有但 .user_skills 没有，对 agent 依然等于没有，仍会去远端取。
@@ -41,6 +41,10 @@ INDEX = {
     "short-story-hitlab": ["manju-drama-skills"],
     "douyin-to-wechat-material": ["manju-drama-skills"],
     "skill-self-evolution": ["manju-drama-skills"],
+    "manju-voice-director": ["manju-drama-skills"],
+    "film-creation-workflow": ["manju-drama-skills"],
+    "ai-storyboard-transitions": ["manju-drama-skills"],
+    "manju-prompt-library": ["manju-drama-skills"],
     # 漫剧老李套装（必须整仓库）
     "short-drama-director": ["manju-laoli-skill"],
     "sd-recon-engine": ["manju-laoli-skill"],

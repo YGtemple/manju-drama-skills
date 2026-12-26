@@ -2,7 +2,7 @@
 
 **原创技能设计：YGtemple**
 
-面向 AI 漫剧与短剧创作的 9 个独立技能，涵盖选题、分镜、镜头语言、表演提示词、配音与字幕，也支持技能导航、经验复盘和公众号选题。
+面向 AI 漫剧与短剧创作的 12 个独立技能，涵盖影视创作流程、分镜转场、选题、分镜、镜头语言、表演提示词、配音与字幕、现成提示词模板库，也支持技能导航、经验复盘和公众号选题。
 
 全部技能已通过结构校验，可直接放进支持 Agent Skills 的运行时使用。
 
@@ -11,6 +11,9 @@
 | 技能 | 中文名 | 解决什么 |
 |---|---|---|
 | [`manju-drama-skills`](skills/manju-drama-skills/) | 漫剧技能包 | 统一入口，查看已安装的技能，按创作环节转交任务 |
+| [`film-creation-workflow`](skills/film-creation-workflow/) | 影视创作习惯 | 编剧/改编、六字段分镜、角色/场景/道具资产与生图提示词（按工序读 references） |
+| [`ai-storyboard-transitions`](skills/ai-storyboard-transitions/) | AI分镜转场提示词助手 | 分镜正文格式 + 六类转场 + 补图/视频提示词/剪辑切点 |
+| [`manju-prompt-library`](skills/manju-prompt-library/) | 秋秋AI提示词库 | 抖音「秋秋AI」55 篇提示词原文，8 个方向（小说/剧本/分镜/表演/美术/配乐/电商/小游戏），先看总目录再取单篇 |
 | [`short-story-hitlab`](skills/short-story-hitlab/) | 小爆款实验室 | 为两分钟故事短片设计选题、标题和分段节奏 |
 | [`manju-storyboard`](skills/manju-storyboard/) | 漫剧分镜撰写 | 分镜组 + 六字段工业格式，组内时长精确加总，十条连续性工艺，附校验脚本 |
 | [`shot-language-director`](skills/shot-language-director/) | 镜头语言导演 | 按场景设计镜头组合、逐镜参数和备选方案 |
@@ -135,4 +138,5 @@ skills/<skill-name>/
 
 - 参考资料：[分镜格式](skills/manju-storyboard/references/format-spec.md) · [表演实验](skills/performance-prompt-director/references/ab-test.md) · [节奏案例](skills/manju-skill-navigator/references/sources.md)
 - [远程技能索引](skills/manju-skill-navigator/references/remote-library.md) 仅用于路由与边界说明，所列技能版权归原作者所有。
+- `manju-prompt-library` 收录的 55 篇提示词原文来自抖音作者「秋秋AI」，版权归原作者所有，仅作个人学习与检索使用；出处链接见其 [总目录索引](skills/manju-prompt-library/references/00_总目录索引.md)。原文自带的「直出/自动执行」条款一律作废，仍按本包「生成前停下等审核」执行。
 - 经验库中的记录均来自真实执行观察，不含推测。

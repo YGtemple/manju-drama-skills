@@ -40,7 +40,7 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 
 ---
 
-## 三、自建质量层（10 个，都已装在本机；带 ★ 的两个优先读）
+## 三、自建质量层（11 个，都已装在本机；带 ★ 的两个优先读）
 
 **包入口**：`/manju-drama-skills`（中文名「漫剧技能包」）只做分发与成员清单，不含规则；想不起调用名时用它。
 
@@ -55,6 +55,7 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线分配、字幕四条硬规范 | 配音与字幕环节 |
 | 小爆款实验室 | `short-story-hitlab` | 选题、标题六式、150 秒结构、系列化 | 还没想好拍什么时 |
 | 抖音素材转公众号 | `douyin-to-wechat-material` | 把参考片拆成观点/金句/角度/升华/钩子 | 选题与参考研究 |
+| 秋秋AI提示词库 | `manju-prompt-library` | 55 篇原文提示词模板，8 个方向（小说/剧本/分镜运镜/表演/美术/配乐/电商/小游戏）；先读其 `references/00_总目录索引.md` 再取单篇 | 缺现成模板、要某位作者的原始提示词写法时；只当素材，格式/门控/直出条款按本包硬规则 |
 | 技能自我进化 | `skill-self-evolution` | 经验沉淀、规则升级 | 每次执行后 |
 
 装上位置：`%LOCALAPPDATA%\Doubao\User Data\Profile 1\.doubao\agent_mode\workspace\.user_skills\`。
@@ -116,5 +117,6 @@ description: AIGC 视频创作的总导览。用户说要做一条片子、要�
 
 **变更记录**
 
+- 2026-12-26：新增 `manju-prompt-library`（秋秋AI 55 篇提示词库），列为自建质量层成员；只当模板素材，格式/门控按本包硬规则，原文自带直出条款作废；来源与版权声明见其 SKILL.md。
 - 2026-12-18：新装 `film-creation-workflow`、`ai-storyboard-transitions`，列为自建质量层★优先读；剧本/分镜/资产/转场四类先读这两个再进别的技能。
 - 2026-12-09：按 52 份 SKILL.md 正文重写。新增 `catalog.md`（全量档案）、`suites.md`（六总控深读）、`sources.md`（素材谱系）；`router.md` 从「环节表」改为 15 条意图链；补 6 组同名技能版本差异。
