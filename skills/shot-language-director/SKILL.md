@@ -29,6 +29,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | 一整场戏怎么排 | 按场景选镜头串：目击者/对峙/超能动作/角色登场/对话戏 | `references/scene-recipes.md` |
 | 走位/轴线/跳切/AI投喂 | 先排走位五要素与轴线，再按情绪反应、道具特写、跳切目的和模型容量拆段 | `references/ai-dialogue-editing.md` |
 | 景别重复/单元衔接 | 按信息增量选择景别递进，并用尾帧、动作、视线、道具和声音桥连接生成段 | `references/shot-information-cut.md` |
+| 动作多却拖、近景过密、提拉失重、原片与试剪难比较 | 追踪局势、受力与不可逆动作，按同一时间基准核对画面和声音 | [快节奏动作短片复盘](references/fast-action-case.md) |
 | 要写分镜提示词 | 套九条解剖式写法（景别+焦段+材质句+微动作+声音+台词） | `references/prompt-anatomy.md` |
 | 要"电影感" | 光 + 色 + 颗粒三项一起给，缺一项就假 | `references/lighting.md` + `references/color-grading.md` |
 | 人物脸总是崩 | 改成不拍脸：关键道具 + 肢体语言 + 手部特写 | `references/no-face-shots.md` |
@@ -106,6 +107,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 - `references/editing-rhythm.md` — 高峰瞬间、时间遥控器、拼图法 vs 切蛋糕法
 - `references/emotion-to-shot.md` — 情绪→镜头反查表
 - `references/sources.md` — 知识来源与可追溯的视频清单
+- [快节奏动作短片复盘](references/fast-action-case.md) — 远近景分工、动作转场、小样受力检查、配音版与试剪对照，附审片单
 
 ## 七、边界
 
@@ -114,3 +116,7 @@ python3 scripts/build_shot_prompt.py --json shot.json --lang zh
 **题材逻辑不在这里。** 惊悚片怎么吓人、喜剧怎么抖包袱、科幻怎么建立世界观、悬疑怎么埋线，各是另一套创作逻辑，不能靠同一个技能包打所有题材。接到这类需求时，先用本技能把镜头写对，题材层面的结构另找对应技能，或者问用户要题材参考。
 
 判断依据：同一个"中近景固定机位"，放在恐怖片里是压迫，放在喜剧里是等待笑点——镜头一样，逻辑不同。
+
+## 自我进化
+
+按 `skill-self-evolution` 记录实片中观察到的问题和待试改法。同类问题累计三条独立记录后再复核是否固化。景别与动作衔接归入 [景别信息增量](references/shot-information-cut.md)，牵引与负重归入 [动作和表演](references/action-and-expression.md)。[经验库](EVOLUTION.md)由记录脚本生成。

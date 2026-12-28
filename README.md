@@ -23,6 +23,11 @@
 | [`skill-self-evolution`](skills/skill-self-evolution/) | 技能自我进化 | 每次执行后沉淀经验，同类问题满 3 条自动固化为规则 |
 | [`douyin-to-wechat-material`](skills/douyin-to-wechat-material/) | 抖音素材转公众号 | 把参考视频拆成观点/金句/展开角度/升华/钩子五件套 |
 
+## 动作短片复盘
+
+- [快节奏动作短片怎么改，怎么验](skills/shot-language-director/references/fast-action-case.md)讲解如何用远景交代局势、让提线有重量、对照已配音的原版与试剪。文末附可直接填写的审片单。
+- [分镜连续性案例](skills/manju-storyboard/references/continuity.md#补镜与试剪案例)演示如何查时间回跳、同一对象的去向和补镜中的左右手冲突。
+
 ## 快速开始
 
 ```bash

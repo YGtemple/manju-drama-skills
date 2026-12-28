@@ -11,6 +11,7 @@
 3. `shot-information-cut.md`：景别信息增量、五级景别递进、段尾—段首接口、硬切匹配。
 4. 涉及单镜措辞、材质、光影时，再读 `prompt-anatomy.md`。
 5. 涉及具体场景套路时，再读 `scene-recipes.md` 或 `camera-moves.md`。
+6. 若快动作仍显拖沓、近景挤掉全局、牵引像悬浮，或需要对照配音版和试剪，再看[动作短片案例与审片单](fast-action-case.md)。案例中的时长与景别分配只供对照。
 
 不要只凭 SKILL.md 摘要直接写剧情投喂稿；至少读完前两个参考文件。
 
