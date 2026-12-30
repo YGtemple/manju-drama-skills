@@ -14,7 +14,11 @@
 
 ## 使用方法
 
-克隆仓库后，先读取 manju-skill-navigator 的 SKILL.md，说明现有剧本、资产完成度和目标输出，再按路由加载所需技能。使用提示词前先确认角色、空间、镜头、声音和审核节点，不把不同技能的全部规则同时叠加。
+我先把现有稿件、已经确定的角色和场景、这次想做到哪一步交给[技能导航](skills/manju-skill-navigator/SKILL.md)。下面是我拆一场戏时常用的说法：
+
+> 剧本和角色造型已定。请只拆车站告别这场戏：先确认两个人的站位和视线，再按镜头写出动作、停顿和环境声。保留原台词，先不生成画面。
+
+如果问题已经很明确，我会直接看[分镜格式](skills/manju-storyboard/SKILL.md)、[表演提示词](skills/performance-prompt-director/SKILL.md)或[相邻镜头的转场](skills/ai-storyboard-transitions/SKILL.md)。给工具读取时保留整个目录，方便按需查找配套资料。
 
 ## 当前状态
 
@@ -22,4 +26,5 @@
 
 ## 参考与许可
 
-manju-prompt-library 中的 55 篇提示词原文来自抖音作者「秋秋AI」，原文出处见该技能的 references/00_总目录索引.md；这部分用于学习与检索，权利归原作者。其余外部技能与节奏参考见各技能来源文件。
+- **提示词库**：55 篇原文来自抖音作者「秋秋AI」，我按主题整理了[原文目录和出处](skills/manju-prompt-library/references/00_总目录索引.md)，用于学习与检索，原文权利归原作者。
+- **技能导航与外部资料**：我把具体参考分别列在[导航来源](skills/manju-skill-navigator/references/sources.md)和[外部资料索引](skills/manju-skill-navigator/references/remote-library.md)里。
