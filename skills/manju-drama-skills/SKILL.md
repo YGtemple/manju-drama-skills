@@ -28,6 +28,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
 | 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md`；角色外形/身材有实测写法 |
+| [可灵画面设计与提示词](../kling-visual-design/SKILL.md) | `kling-visual-design` | 参考片细读、情绪铺垫与回收、动作因果、首尾状态、可灵提示词与审片；只学习时止于研究 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
@@ -52,7 +53,8 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 有剧本、有台词 | 3 分镜 |
 | 有分镜稿 | 4 表演 → 5 生图 → 6 生视频 |
 | 配音太假、角色声音分不出、字幕怎么放、角色出场要不要加名字条 | 7 声音与字幕 |
-| 只有一条参考视频，想学它怎么做 | 0 参考研究 → 抽帧反推 |
+| 有参考视频，想学情绪烘托、道具设计、镜头衔接 | 0 参考研究 → `kling-visual-design`；只交学习拆解 |
+| 要写可灵提示词、首尾帧或审看可灵成片 | `kling-visual-design` 按需联用镜头与表演模块 |
 | 要写转场、前后镜怎么接 | 3 分镜里的转场方案（`ai-storyboard-transitions`） |
 | 要按我自己的影视创作习惯做编剧、分镜、资产 | 1→2→3 环，ilm-creation-workflow（点哪个工序读哪份 references） |
 | 有一堆素材要剪成片 | 8 剪辑合成 |
@@ -63,13 +65,13 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 
 | 环 | 主技能 | 交付什么 | 备选 / 远程 |
 |---|---|---|---|
-| 0 参考研究与选题 | `short-story-hitlab` | 赛道判定 + 标题（六式之一）+ 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
+| 0 参考研究与选题 | 学参考片用 `kling-visual-design`；做选题用 `short-story-hitlab` | 参考研究交带时段的证据、设计机制与迁移条件；选题交赛道 + 标题 + 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
 | 1 故事与剧本 | **先读 `film-creation-workflow/references/screenwriting.md`**；点名即梦 `jimeng-drama`；纯文本直接写 | 分集大纲 + 逐集剧本（`△` 动作 + 中英双行台词） | `[远] sd-script-engine`（改编分集）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
 | 2 角色与场景资产（美术） | **先读 `film-creation-workflow/references/assets.md`**；出人物设定读 `shot-language-director/references/character-sheet.md`；出图 `doubao-creative-design` + `seedream-55` | 带造型后缀的资产名清单 + 角色综合设定板（一张图：肩部特写 + 正/侧/背全身）/场景卡/道具图 | `[远] sd-asset-engine`（资产三清单）、`[远] script-asset-master`（三位一体提示词）、`[远] film-lira-assets` |
-| 3 分镜 | **先读 `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`**；再用 `manju-storyboard`（格式/机检） | 分镜组 + 组头三块 + 每镜六字段，时长精确加总；转场给图片用途、视频提示词与剪辑切点 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
+| 3 分镜 | **先读 `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`**；再用 `manju-storyboard`（格式/机检） | 分镜组 + 组头三块 + 每镜六字段，时长精确加总；转场给图片用途、视频提示词与剪辑切点 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`kling-visual-design`（情绪铺垫、动作因果与首尾状态）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
 | 4 表演提示词 | `performance-prompt-director` | 【表演设定】【画面动作】+ 情绪曲线 + 剂量滑杆 | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
 | 5 生图 | `doubao-creative-design` | 主体+造型+动作+景别机位+光影+风格+负面 | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
-| 6 生视频 | `doubao-creative-video`；剧情短剧投喂稿加读 `shot-language-director/references/ai-video-feed-master.md` | 按生成模型容量组织的连续提示词包（素材槽位+情绪弧线+空间调度+动作台词+同期声+尾态+约束） | `seedance-25`、`image_to_video`、HappyWan/Wan 长单元、`[远] sd-feed-engine`（分镜转投喂包） |
+| 6 生视频 | `doubao-creative-video`；可灵设计与提示词读 `kling-visual-design`；剧情短剧投喂稿加读 `shot-language-director/references/ai-video-feed-master.md` | 按生成模型容量组织的连续提示词包（素材槽位+情绪弧线+空间调度+动作台词+同期声+尾态+约束） | `seedance-25`、`image_to_video`、HappyWan/Wan 长单元、`[远] sd-feed-engine`（分镜转投喂包） |
 | 7 声音与字幕 | `manju-voice-director` | 情绪→发声参数的台词稿 + 声线分配 + 字幕规范清单 | `text_to_audio_plus` / `dreamina-canvas-cli`（出音）、`doubao-music-skill-moa`（BGM）、`byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
 | 8 剪辑合成 | `jianying-create`（**必须本地电脑**） | 多轨工程 + 字幕 + 成片 | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
 | 9 素材后处理 | `byted-mediakit-video` | 去字幕/抠像/超清后的干净素材 | `byted-mediakit-image`（去背景、瘦身、打码） |
@@ -111,7 +113,7 @@ py -3 "$NB\manju-skill-navigator\scripts\fetch_remote_skill.py" --name shot-lang
 # 3 读：取回后重新 Read 那个 SKILL.md 再动手
 ```
 
-- 本包 12 个成员在索引里已登记，第一顺位仓库就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。
+- 本包 13 个成员在索引里已登记，第一顺位仓库就是 `YGtemple/manju-drama-skills`，不用手写 `--repo`。
 - 索引外的技能（老李套装、扬子影视、video-skills-collection 等）用 `--list` 查名字，套装建议整仓库 clone。
 - `Doubao\skills` 里有、`.user_skills` 里没有，对 agent 依然等于没有——照样走上面三步。
 - 网络不通或索引里确实没有，就直说「X 本机没有，也没取到」，然后停下来问，不要用别的东西凑。

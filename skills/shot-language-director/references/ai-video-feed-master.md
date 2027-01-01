@@ -13,6 +13,8 @@
 5. 涉及具体场景套路时，再读 `scene-recipes.md` 或 `camera-moves.md`。
 6. 若快动作仍显拖沓、近景挤掉全局、牵引像悬浮，或需要对照配音版和试剪，再看[动作短片案例与审片单](fast-action-case.md)。案例中的时长与景别分配只供对照。
 
+7. 可灵画面设计或参考片情绪烘托，按需读[情绪设计](../../kling-visual-design/references/emotion-design.md)与[镜头与动作因果](../../kling-visual-design/references/visual-continuity.md)；首尾帧、长短稿和实际生成单元读[可灵提示词组织](../../kling-visual-design/references/prompt-workflow.md)。仅研究参考片时，从[三片细读](../../kling-visual-design/references/reference-studies.md)进入，不启动生成。
+
 不要只凭 SKILL.md 摘要直接写剧情投喂稿；至少读完前两个参考文件。
 
 ## 二、先判断生成粒度，不机械按 7–8 秒拆

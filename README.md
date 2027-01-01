@@ -6,9 +6,10 @@
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [skills/](skills/) | 12 项技能及其参考资料 |
+| [skills/](skills/) | 13 项技能及其参考资料 |
 | [skills/manju-skill-navigator/](skills/manju-skill-navigator/) | 技能选择、衔接与约束冲突裁决 |
 | [skills/manju-storyboard/](skills/manju-storyboard/) | 分镜撰写与格式规范 |
+| [skills/kling-visual-design/](skills/kling-visual-design/) | 参考片细读、情绪烘托、镜头因果、可灵提示词与审片 |
 | [skills/performance-prompt-director/](skills/performance-prompt-director/) | 表演提示词与实验记录 |
 | [skills/manju-prompt-library/](skills/manju-prompt-library/) | 提示词检索资料 |
 
@@ -18,11 +19,11 @@
 
 > 剧本和角色造型已定。请只拆车站告别这场戏：先确认两个人的站位和视线，再按镜头写出动作、停顿和环境声。保留原台词，先不生成画面。
 
-如果问题已经很明确，我会直接看[分镜格式](skills/manju-storyboard/SKILL.md)、[表演提示词](skills/performance-prompt-director/SKILL.md)或[相邻镜头的转场](skills/ai-storyboard-transitions/SKILL.md)。给工具读取时保留整个目录，方便按需查找配套资料。
+如果问题已经很明确，我会直接看[分镜格式](skills/manju-storyboard/SKILL.md)、[表演提示词](skills/performance-prompt-director/SKILL.md)或[相邻镜头的转场](skills/ai-storyboard-transitions/SKILL.md)。学习参考片怎样铺垫情绪、用道具前后呼应，或整理可灵提示词时，看[可灵画面设计与提示词](skills/kling-visual-design/SKILL.md)，其中有[三条参考片的详细拆解](skills/kling-visual-design/references/reference-studies.md)。给工具读取时保留整个目录，方便按需查找配套资料。
 
 ## 当前状态
 
-目前收录 12 项技能。这里提供方法、规则与参考资料；具体素材生成和剪辑需要相应工具，重要创作决定逐阶段确认。
+目前收录 13 项技能。这里提供方法、规则与参考资料；具体素材生成和剪辑需要相应工具，重要创作决定逐阶段确认。
 
 ## 参考与许可
 
