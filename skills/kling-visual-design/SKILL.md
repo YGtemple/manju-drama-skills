@@ -1,20 +1,22 @@
 ---
 name: kling-visual-design
-description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等用户实际使用版本。用于学习参考片的情绪烘托、道具铺垫回收、人物反应、镜头衔接，将已有故事转成有动作因果和首尾状态的提示词，以及审看可灵成片。按证据区分成片观察、设计推断和未验证方案。
+description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等用户实际使用版本。用于学习参考片的场景与情绪调度、编号参考板与入口适配、道具铺垫回收、人物反应和镜头衔接，将已有故事转成有动作因果和首尾状态的提示词，以及审看可灵成片。按证据区分成片观察、设计推断和未验证方案。
 ---
 
 # 可灵画面设计与提示词
 
 把观众为什么在这一刻感动，落实为前面可记住的事实、当下发生的变化、镜头里看得清的结果。模型名称和形容词不能替代设计。
 
-本模块由三条用户提供的参考片、既有项目和用户反馈提炼；2027-01-01 首次整理。面向用户界面出现的 **Kling 4.5 Preview**，不据此宣称官方能力。版本、时长和素材槽位见[版本与来源](references/sources-and-model.md)。
+本模块由三条用户提供的参考片、既有项目和用户反馈提炼，补充《追年》的视频、编号板与原提示词研究；2027-01-01 整理。面向用户界面出现的 **Kling 4.5 Preview**，不据此宣称官方能力。版本、时长和素材槽位见[版本与来源](references/sources-and-model.md)。
 
 ## 什么时候读哪份
 
 | 当前任务 | 按需读 |
 |---|---|
-| 只学习参考片，不做新剧 | [三片细读](references/reference-studies.md)；需要归纳时读[情绪设计](references/emotion-design.md) |
+| 只学习参考片，不做新剧 | [三片细读](references/reference-studies.md)或[S04《追年》](references/case-zhuinian.md)；需要归纳时读[情绪设计](references/emotion-design.md) |
 | 有故事，要设计画面和前后呼应 | [情绪设计](references/emotion-design.md) + [镜头与动作因果](references/visual-continuity.md) |
+| 场景漂亮但不推剧情，或群像要收束到个人 | [场景、镜头与情绪调度](references/scene-emotion-staging.md) |
+| 多图拼成一张参考板，或只有首帧／首尾帧入口 | [编号参考板与提示词适配](references/numbered-reference-board.md)；先核实实际槽位 |
 | 写可灵首尾帧、长稿或精简稿 | [提示词组织](references/prompt-workflow.md)；补读现有视频投喂总入口 |
 | 巨手失重、扯线拖沓、动作难懂、剪辑反悔 | [项目经验](references/project-lessons.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 审片或新增实测记录 | [审片与迭代](references/review-and-iteration.md) |
@@ -43,7 +45,11 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 
 - 参考研究：来源与证据范围、关键时段、设计机制、可迁移条件、不能据此推出的结论。
 - 画面设计：情绪变化、前置依据、动作与道具、关键空间、反应过程、需要拍到的结果。
-- 提示词：参考素材分工、起态、连续动作、镜头动机、同期声、尾态和少量针对性约束；另列参数与拆分方案。
+- 提示词：参考素材分工、起态、连续动作、镜头动机、同期声、尾态和少量针对性约束；另列参数与拆分方案。使用拼板时补实际文件—图内编号—本镜用途映射、入口适配和板头剪除后的时码关系。
 - 审片：期望结果、实际可见结果、问题位置、最小修改、是否复测。
 
 不要把“催泪、史诗、震撼、电影级”当成上述项目的答案。
+
+## 经验回写
+
+按[审片与迭代](references/review-and-iteration.md)记录真实结果；经验写入 `evolution/log.jsonl`，由自我进化脚本生成人读视图 [EVOLUTION.md](EVOLUTION.md)。一次研究中的多个观察不计作多次独立生成验证。

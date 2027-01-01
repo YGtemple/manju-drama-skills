@@ -13,7 +13,7 @@
 5. 涉及具体场景套路时，再读 `scene-recipes.md` 或 `camera-moves.md`。
 6. 若快动作仍显拖沓、近景挤掉全局、牵引像悬浮，或需要对照配音版和试剪，再看[动作短片案例与审片单](fast-action-case.md)。案例中的时长与景别分配只供对照。
 
-7. 可灵画面设计或参考片情绪烘托，按需读[情绪设计](../../kling-visual-design/references/emotion-design.md)与[镜头与动作因果](../../kling-visual-design/references/visual-continuity.md)；首尾帧、长短稿和实际生成单元读[可灵提示词组织](../../kling-visual-design/references/prompt-workflow.md)。仅研究参考片时，从[三片细读](../../kling-visual-design/references/reference-studies.md)进入，不启动生成。
+7. 可灵画面设计或参考片情绪烘托，按需读[情绪设计](../../kling-visual-design/references/emotion-design.md)与[镜头与动作因果](../../kling-visual-design/references/visual-continuity.md)；首尾帧、长短稿和实际生成单元读[可灵提示词组织](../../kling-visual-design/references/prompt-workflow.md)。场景关系、群体收束、快慢与尺度对照读[场景与情绪调度](../../kling-visual-design/references/scene-emotion-staging.md)；单张拼板读[编号参考板与入口适配](../../kling-visual-design/references/numbered-reference-board.md)。仅研究参考片时，从[三片细读](../../kling-visual-design/references/reference-studies.md)或[《追年》图板与提示词案例](../../kling-visual-design/references/case-zhuinian.md)进入，不启动生成。
 
 不要只凭 SKILL.md 摘要直接写剧情投喂稿；至少读完前两个参考文件。
 
@@ -93,7 +93,7 @@
 
 - 每段是否能独立复制，且开头按真实平台槽位列全本次需要上传的素材？
 - 首帧画面是否等于第一段动作？参考帧是否被误写成尾帧？尾态是否有对应画面和时长支撑？
-- 多张参考图的锁定范围是否清楚，冲突道具是否已按场景/特写/关系/动作/身份分级？
+- 多张参考图的锁定范围是否清楚，冲突道具是否已按场景/特写/关系/动作/身份分级？拼板是否区分同人多视图、图块用途和本镜出场范围？板头剪除后是否同步平移时码并核对尾首接口？能否听出不同声源？
 - 时长是否匹配台词、动作和当前模型稳定性，而不是机械短拆或盲目顶满？
 - 是否有情绪弧线、三层空间、走位五要素、明确运镜起落和稳定尾态？
 - 相邻镜头是否有信息增量，对话是否保留反应和停顿？

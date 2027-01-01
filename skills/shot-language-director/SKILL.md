@@ -24,6 +24,7 @@ description: 把剧本、分镜或一句话需求，翻译成可投喂视频模�
 | **任何"我要拍 XX" / "这里用什么镜头" / "什么风格合适"** | **先走导演模式：五问 → 三段 → 反查表 → 固定输出格式** | **`references/director-mode.md`** |
 | 一段剧本 / 剧情梗概 | 拆场 → 每场定景别节奏 → 逐镜给参数 | `references/shot-vocabulary.md` + `references/camera-moves.md` |
 | 一句情绪或画面描述 | 反向选镜头：先定情绪，再倒推景别与运镜 | `references/emotion-to-shot.md` |
+| 场景如何烘托情绪／多张人物场景图合为一张参考 | 用空间关系与镜头信息推动情绪；明确图号分工、入口与继承范围 | [场景与情绪调度](../kling-visual-design/references/scene-emotion-staging.md) + [编号参考板](../kling-visual-design/references/numbered-reference-board.md) |
 | 已有分镜，嫌平淡 | 查病灶（镜头雷同/无反应镜/无景别跳变）再改 | `references/editing-rhythm.md` |
 | 要能直接抄的镜头参数 | 用五件套配方：焦段/机位/运动/停止触发/收尾景别 | `references/shot-recipes.md` |
 | 一整场戏怎么排 | 按场景选镜头串：目击者/对峙/超能动作/角色登场/对话戏 | `references/scene-recipes.md` |
