@@ -21,6 +21,8 @@
 
 如果问题已经很明确，我会直接看[分镜格式](skills/manju-storyboard/SKILL.md)、[表演提示词](skills/performance-prompt-director/SKILL.md)或[相邻镜头的转场](skills/ai-storyboard-transitions/SKILL.md)。学习参考片怎样铺垫情绪、用道具前后呼应，或整理可灵提示词时，看[可灵画面设计与提示词](skills/kling-visual-design/SKILL.md)，其中有[三条参考片的详细拆解](skills/kling-visual-design/references/reference-studies.md)、[《追年》对照](skills/kling-visual-design/references/case-zhuinian.md)与[《龙宫闹人》八图板及输出对照](skills/kling-visual-design/references/case-yegong.md)；持续收集样本见[提示词反应对照方法](skills/kling-visual-design/references/prompt-response-study.md)；场景关系与镜头烘托见[场景与情绪调度](skills/kling-visual-design/references/scene-emotion-staging.md)，多图合一及不同参考入口的写法见[编号参考板与提示词适配](skills/kling-visual-design/references/numbered-reference-board.md)。给工具读取时保留整个目录，方便按需查找配套资料。
 
+新增[完整原始提示词与逐段解读库](skills/kling-visual-design/references/original-prompts-index.md)：保留《追年》《龙宫闹人》《不约而同》及羊年贺岁方案四份用户提供原稿，逐段解释场景、拼板分工、动作因果、情绪变化与镜头接口；[长提示词专题](skills/kling-visual-design/references/long-prompt-design.md)说明详写的收益、必要重复和容量成本。原文、设计解释、可见输出和待验证方案分别记录；未试听的声音与未配对视频的文字稿不作执行结论。
+
 新增[S06《不约而同》六图板与输出对照](skills/kling-visual-design/references/case-buyueertong.md)，细查情绪动作链、两处硬切接口和身份／时间状态。案例将原稿设计、可见事实与待验证改写分开记录；声音只有实际听取后才形成结论。
 
 ## 当前状态
