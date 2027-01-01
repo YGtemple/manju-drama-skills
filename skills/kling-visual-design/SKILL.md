@@ -7,13 +7,13 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 
 把观众为什么在这一刻感动，落实为前面可记住的事实、当下发生的变化、镜头里看得清的结果。模型名称和形容词不能替代设计。
 
-本模块由三条用户提供的参考片、既有项目和用户反馈提炼，补充S04《追年》与S05《龙宫闹人》的视频、拼板和原提示词对照；2027-01-01 整理。面向用户界面出现的 **Kling 4.5 Preview**，不据此宣称官方能力。版本、时长和素材槽位见[版本与来源](references/sources-and-model.md)。
+本模块由三条用户提供的参考片、既有项目和用户反馈提炼，补充S04《追年》、S05《龙宫闹人》与S06《不约而同》的视频、拼板和原提示词对照；2027-01-01 整理。面向用户界面出现的 **Kling 4.5 Preview**，不据此宣称官方能力。版本、时长和素材槽位见[版本与来源](references/sources-and-model.md)。
 
 ## 什么时候读哪份
 
 | 当前任务 | 按需读 |
 |---|---|
-| 只学习参考片，不做新剧 | [三片细读](references/reference-studies.md)、[S04《追年》](references/case-zhuinian.md)或[S05《龙宫闹人》](references/case-yegong.md)；需要归纳时读[情绪设计](references/emotion-design.md) |
+| 只学习参考片，不做新剧 | [三片细读](references/reference-studies.md)、[S04《追年》](references/case-zhuinian.md)、[S05《龙宫闹人》](references/case-yegong.md)或[S06《不约而同》](references/case-buyueertong.md)；需要归纳时读[情绪设计](references/emotion-design.md) |
 | 成组提供提示词、拼板和视频，想学具体写法的反应 | [提示词、参考板与成片对照方法](references/prompt-response-study.md)；逐项核对后再提出待验证修改 |
 | 有故事，要设计画面和前后呼应 | [情绪设计](references/emotion-design.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 场景漂亮但不推剧情，或群像要收束到个人 | [场景、镜头与情绪调度](references/scene-emotion-staging.md) |
@@ -21,6 +21,7 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 | 写可灵首尾帧、长稿或精简稿 | [提示词组织](references/prompt-workflow.md)；补读现有视频投喂总入口 |
 | 巨手失重、扯线拖沓、动作难懂、剪辑反悔 | [项目经验](references/project-lessons.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 审片或新增实测记录 | [审片与迭代](references/review-and-iteration.md) |
+| 信息差如何托住情绪，形状相似是否已精确匹配，持物差异是否属于不同时点 | [S06《不约而同》](references/case-buyueertong.md)；按层次核对，声音另验 |
 
 ## 先确定任务边界
 
