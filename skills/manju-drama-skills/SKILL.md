@@ -28,7 +28,7 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
 | 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md`；角色外形/身材有实测写法 |
-| [可灵画面设计与提示词](../kling-visual-design/SKILL.md) | `kling-visual-design` | 参考片细读、场景与情绪调度、编号参考板与入口适配、动作因果、首尾状态、可灵提示词与审片；只学习时止于研究 |
+| [可灵画面设计与提示词](../kling-visual-design/SKILL.md) | `kling-visual-design` | 参考片细读、场景与情绪调度、拼板与入口适配、提示词＋参考图＋输出逐项对照、动作因果、首尾状态与审片；只学习时止于研究 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
@@ -54,6 +54,7 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 有分镜稿 | 4 表演 → 5 生图 → 6 生视频 |
 | 配音太假、角色声音分不出、字幕怎么放、角色出场要不要加名字条 | 7 声音与字幕 |
 | 有参考视频，想学情绪烘托、道具设计、镜头衔接 | 0 参考研究 → `kling-visual-design`；只交学习拆解 |
+| 成组提供原提示词、拼板和生成视频，想学习具体写法的反应 | `kling-visual-design/references/prompt-response-study.md`；登记样本并逐项比较计划与输出 |
 | 要写可灵提示词、首尾帧或审看可灵成片 | `kling-visual-design` 按需联用镜头与表演模块 |
 | 要写转场、前后镜怎么接 | 3 分镜里的转场方案（`ai-storyboard-transitions`） |
 | 要按我自己的影视创作习惯做编剧、分镜、资产 | 1→2→3 环，ilm-creation-workflow（点哪个工序读哪份 references） |
