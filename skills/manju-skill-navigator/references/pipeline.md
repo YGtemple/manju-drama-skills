@@ -152,13 +152,14 @@
 
 | 需求 | 技能 | 默认/限制 |
 |---|---|---|
-| 通用视频、广告、口播、宣传片 | `doubao-creative-video` | 默认 `seedance_2.0_fast`，4–15 秒 |
+| **可灵／Kling：画面设计、视频提示词、首尾帧、拼板适配或审片** | **必须先进入[当前可灵模块](../../kling-visual-design/SKILL.md)**；写稿必读其中的提示词组织，再补通用投喂检查及其必读参考 | 由可灵模块组织；只研究或审片取对应分支；保留个人分镜格式、分段与人物挂图规则，实际生成单元另列 |
+| 其他平台：通用视频、广告、口播、宣传片 | `doubao-creative-video` | 可灵按上一行分流；本行默认 `seedance_2.0_fast`，4–15 秒 |
 | 指定 Seedance 2.5 | `seedance-25` → 再路由 `doubao-creative-video` | 5–30 秒 |
 | 点名即梦 | `dreamina-canvas-cli` / `jimeng-drama` | 会员默认 Seedance 2.5 / 720P |
 | 图生视频 | `image_to_video` | 用户给的原图必须原样传入，不得裁剪重绘 |
 | 参考已有视频/音频 | `media_to_video` | 逐模态说明取用范围 |
 | 改一条已有视频的画面内容 | `video_edit` | 同一成片任务最多成功调用一次 |
-| 剧情短剧/对话戏/长情绪单元投喂稿 | `shot-language-director/references/ai-video-feed-master.md`，并按问题加读 `ai-dialogue-editing.md`、`shot-information-cut.md` | 素材槽位、情绪弧线、三层空间、15–30 秒情绪单元、景别信息增量、尾帧承接与同期声；不机械拆成 7–8 秒 |
+| 其他平台：剧情短剧/对话戏/长情绪单元投喂稿 | `shot-language-director/references/ai-video-feed-master.md`，并按问题加读 `ai-dialogue-editing.md`、`shot-information-cut.md` | 素材槽位、情绪弧线、三层空间、15–30 秒情绪单元、景别信息增量、尾帧承接与同期声；不机械拆成 7–8 秒 |
 | 分镜稿转可投喂提示词包 | `[远] sd-feed-engine` | A/B/C 三模式，默认 C 导演轨纯净版 + 接线单；若与本地长单元/连续性规则冲突，以用户当前模型时长和已验证反馈为准 |
 | 参考图变脸、场景漂移排查 | `[远] video-ref-image-master` | 一致性诊断与提示词修正 |
 | 动态漫逐片段生成 | `[远] ai-drama-video-production` | 强制图生视频 + 面部发型服装一致性 |

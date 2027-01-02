@@ -15,6 +15,8 @@
 
 ## 使用方法
 
+**可灵任务必经入口：**用户指定可灵／Kling 的画面设计、视频提示词、首尾帧、拼板适配或审片时，必须先进入[可灵画面设计与提示词](skills/kling-visual-design/SKILL.md)，由该模块组织任务。写可复制提示词时，按“可灵模块 → [可灵提示词组织](skills/kling-visual-design/references/prompt-workflow.md) → [通用投喂检查](skills/shot-language-director/references/ai-video-feed-master.md)及其两份必读参考”执行。只学习或只审片走模块内对应分支；其他平台仍从通用投喂入口进入。
+
 我先把现有稿件、已经确定的角色和场景、这次想做到哪一步交给[技能导航](skills/manju-skill-navigator/SKILL.md)。下面是我拆一场戏时常用的说法：
 
 > 剧本和角色造型已定。请只拆车站告别这场戏：先确认两个人的站位和视线，再按镜头写出动作、停顿和环境声。保留原台词，先不生成画面。

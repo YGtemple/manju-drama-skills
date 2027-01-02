@@ -1,10 +1,15 @@
 # AI 视频投喂提示词总入口（剧情短片）
 
-当用户要的是“能直接复制到 HappyWan、Wan、Seedance、可灵、即梦等平台生成视频的提示词”，而不是内部镜头表、配音表或剪辑工程时，先读本文件，再按问题读取对应参考。
+当用户要的是“能直接复制到平台生成视频的提示词”，而不是内部镜头表、配音表或剪辑工程时，先按下列平台入口分流。
 
-本文件是路由、交付清单和高频翻车规则，不重复所有细节。
+## 平台分流：可灵必须走当前可灵模块
 
-## 一、固定读取顺序
+- **可灵／Kling：必须先进入本包的[可灵画面设计与提示词](../../kling-visual-design/SKILL.md)。可灵画面设计、可复制提示词、首尾帧、拼板适配及审片，均由该模块组织；不能跳过它，直接套本文件的通用稿。写提示词时，先读其中的[可灵提示词组织](../../kling-visual-design/references/prompt-workflow.md)，再回到下列通用检查。**
+- **HappyWan、Wan、Seedance、即梦等其他平台：**从本文件的通用顺序进入；用户指定平台专用流程时按指定流程执行。
+
+本文件负责通用投喂结构、交付清单和高频翻车规则；在可灵任务中作为补充，不与可灵模块并列主导。已从可灵模块进入并读完提示词组织时，直接继续下列检查，无需来回重读入口。
+
+## 一、平台分流后的通用读取顺序
 
 1. 本文件：确定投喂结构、素材槽位、时长粒度、关键帧绑定和交付前检查。
 2. `ai-dialogue-editing.md`：走位五要素、180°轴线、对话情绪反应、道具特写、跳切边界、长时长模型拆段原则。
@@ -13,7 +18,7 @@
 5. 涉及具体场景套路时，再读 `scene-recipes.md` 或 `camera-moves.md`。
 6. 若快动作仍显拖沓、近景挤掉全局、牵引像悬浮，或需要对照配音版和试剪，再看[动作短片案例与审片单](fast-action-case.md)。案例中的时长与景别分配只供对照。
 
-7. 可灵画面设计或参考片情绪烘托，按需读[情绪设计](../../kling-visual-design/references/emotion-design.md)与[镜头与动作因果](../../kling-visual-design/references/visual-continuity.md)；首尾帧、长短稿和实际生成单元读[可灵提示词组织](../../kling-visual-design/references/prompt-workflow.md)。场景关系、群体收束、快慢与尺度对照读[场景与情绪调度](../../kling-visual-design/references/scene-emotion-staging.md)；单张拼板读[编号参考板与入口适配](../../kling-visual-design/references/numbered-reference-board.md)。仅研究参考片时，从[三片细读](../../kling-visual-design/references/reference-studies.md)或[《追年》图板与提示词案例](../../kling-visual-design/references/case-zhuinian.md)进入，不启动生成。
+可灵模块内的情绪设计、场景调度、拼板和参考研究资料，由该模块按任务分配；不再作为本文件末尾的可选旁路。仅学习参考片时停在研究分支，不启动生成。
 
 不要只凭 SKILL.md 摘要直接写剧情投喂稿；至少读完前两个参考文件。
 
