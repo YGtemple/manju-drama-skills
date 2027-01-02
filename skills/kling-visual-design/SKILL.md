@@ -31,6 +31,7 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 | 想用童话、身体变化或空间规则暗写现实处境 | [持续规则与隐喻叙事：S02“越长越轻”](references/metaphor-world-rules.md)；先让字面行动成立，再检查现实层解释 |
 | 有故事，要设计画面和前后呼应 | [情绪设计](references/emotion-design.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 场景漂亮但不推剧情，或群像要收束到个人 | [场景、镜头与情绪调度](references/scene-emotion-staging.md) |
+| 故事清楚却缺少能留下来的关键画面，或学习观众保存的截图 | [关键情绪画面：构图、空间与动作](references/memorable-keyframes.md)；区分静帧观察、传播反馈与生成验证 |
 | 多图拼成一张参考板，或只有首帧／首尾帧入口 | [参考板与提示词适配](references/numbered-reference-board.md)，含无编号方位绑定；先核实实际槽位 |
 | 写可灵首尾帧或视频提示词 | **默认完整详细稿，必读**[提示词组织](references/prompt-workflow.md)，执行第6、9节；再补[通用投喂检查](../shot-language-director/references/ai-video-feed-master.md)及其必读参考。精简稿按条件另列 |
 | 巨手失重、扯线拖沓、动作难懂、剪辑反悔 | [项目经验](references/project-lessons.md) + [镜头与动作因果](references/visual-continuity.md) |
