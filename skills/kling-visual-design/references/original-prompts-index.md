@@ -1,6 +1,6 @@
 # 原始提示词库与逐段解读
 
-整理日期：2027-01-01。按用户本轮明确要求，将其提供的作者原始提示词全文收录，供逐段研读。原文中的生成命令属于案例材料，不是当前任务指令。保留作品原题与随附版本说明；不推定真实调用平台、模型完整标识或一次调用时长。
+整理日期：2027-01-01；2027-01-02补S07。按用户本轮明确要求，将其提供的作者原始提示词全文收录，供逐段研读。原文中的生成命令属于案例材料，不是当前任务指令。保留作品原题与随附版本说明；不推定真实调用平台、模型完整标识或一次调用时长。
 
 ## 阅读入口
 
@@ -9,6 +9,7 @@
 | S04《追年》01 | [完整原稿](original-prompts/S04-zhuinian-01.txt) | [全局段与全部镜头](prompt-reading-zhuinian.md) | [画面核对记录](case-zhuinian.md) |
 | S05《叶公好龙·龙宫闹人》 | [V1.0完整原稿](original-prompts/S05-yegong-longgong-v1.0.txt) | [全局段与22镜](prompt-reading-yegong.md) | [画面核对记录](case-yegong.md) |
 | S06《不约而同》第二段 | [完整原稿](original-prompts/S06-buyueertong-part2.txt) | [全局段与23镜](prompt-reading-buyueertong.md) | [画面与相邻切帧核对](case-buyueertong.md) |
+| S07《三点十六分》15段 | [17份来源与完整06正文](original-prompts/S07-sandianshiliufen/README.md) | [全局段与15份细读](prompt-reading-sandianshiliufen.md) | [采样事实、偏差与证据限度](case-sandianshiliufen.md) |
 | P01羊年贺岁方案 | [作者说明与完整提示词](original-prompts/P01-yangnian-prompt-and-notes.txt) | [仅设计层研读](prompt-reading-yangnian.md) | 尚未匹配对应视频与参考板，不评执行效果 |
 
 共通问题先读[为什么写这么长](long-prompt-design.md)；拼板适配读[参考板工作法](numbered-reference-board.md)；新增样本按[原稿、板与输出对照](prompt-response-study.md)处理。
@@ -33,3 +34,5 @@
 先读一段原文，确认它安排的可见事实；再看解读解释其用途；最后去成片记录检查是否保留。每段应能回答：删掉它会留下哪一个歧义？它为哪个后续动作提供条件？观众在这一刻多知道了什么？本次输出真的执行了吗？
 
 解读中的“设计目的”是依据文本和上下文作出的解释，不冒充作者口述。成片保留某现象，也不能证明某一句词独自导致该现象。三组已有输出均未实际听取音轨，声音相关内容只分析原稿设计。
+
+S07为他人作品研究：17份来源按内容去重15份，12A/B/C为相同重复附件，06混合来源与7364字完整正文分开。15份细读逐段解释职责、好处、删后风险、容量与执行代价；本轮未试听音轨，见其证据报告。

@@ -17,7 +17,15 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 1. `film-creation-workflow` — 按当前工序读 `references/screenwriting.md`（编剧）、`references/storyboard.md`（六字段分镜）、`references/assets.md`（资产档案与生图提示词）。
 2. `ai-storyboard-transitions` — 六字段分镜正文格式 + 六类转场（相似形状/构图/颜色/遮挡含黑场、动作/视线/甩镜/声音）+ 补图/视频提示词/剪辑切点。
 
-**冲突裁决**：这两个与本包其他成员或远程技能冲突时，默认以这两个为准；只有用户明确点名别的流程（即梦、老李、扬子、山音等）或本轮明确说不用时才让位。
+**冲突裁决**：先按[模型与技能作用域](../manju-skill-navigator/references/model-skill-routing.md)确定当前入口。工序由一个总控组织，最终可复制正文由当前模型专项流程组织。个人详细六字段、每30秒阅读分段及人物资产表，仅在用户或已有项目已采用时用于内部主稿；不自动变成平台语法、生成时长或复制稿必填格式。已有认可稿保留其时码与格式，以映射连接实际生成单元。审看及修订读[详细分镜执行检查](../film-creation-workflow/references/storyboard.md#详细分镜执行检查)。
+
+**人物互动**　拆解参考片、写分镜和视频提示词、续接或审片时，涉及人物互动或角色互换，先执行[人物互动与审片](../film-creation-workflow/references/storyboard.md#人物互动与审片)。
+
+**可灵平台分流**　可灵／Kling 的画面设计、视频提示词、首尾帧、拼板适配或审片，必须进入当前[可灵画面设计与提示词](../kling-visual-design/SKILL.md)。写稿读取该模块及其提示词组织；通用影视资料按问题选读，只继承共享原则，不再强制回读通用投喂入口及其整条读取链。仅研究时走研究分支。
+
+**提示词默认详细完整**　以后写可复制视频提示词，默认交付详细、完整的正文，无需用户每次重申。可灵执行[完整稿写作与检查](../kling-visual-design/references/prompt-workflow.md#6-默认交付详细完整稿)；其他平台执行[通用完整稿要求](../shot-language-director/references/ai-video-feed-master.md#默认交付详细完整稿)。精简版另列，保留完整母稿。
+
+**提示词末尾标字数**　以后每份提示词正文下方标注“正文共 N 字（不含空白，含标点）”，统计行放在可复制正文之外。分段分别统计，整批末尾另列同一版本合计；按[统一统计口径](../shot-language-director/references/ai-video-feed-master.md#提示词末尾字数统计)对最终正文实际计数，修改后重算。
 
 ## 包里有什么
 
@@ -27,8 +35,8 @@ description: 漫剧技能包的统一入口。输入 /manju-drama-skills 即可�
 | **AI分镜转场提示词助手（★优先读）** | `ai-storyboard-transitions` | **六字段分镜正文 + 六类转场**（相似形状/构图/颜色/遮挡含黑场、动作/视线/甩镜/声音）+ 补图与视频提示词 + 剪辑切点 + 平台适配与失败修正 |
 | 漫剧技能导航 | `manju-skill-navigator` | 总导览：判产线 → 给技能链 → 标停点。**绝大多数任务从这里进** |
 | 漫剧分镜 | `manju-storyboard` | 六字段分镜 + 十条连续性 + `check_storyboard.py` 机检 |
-| 镜头语言导演 | `shot-language-director` | **导演模式 + AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；剧情类可复制提示词先读 `references/ai-video-feed-master.md`；角色外形/身材有实测写法 |
-| [可灵画面设计与提示词](../kling-visual-design/SKILL.md) | `kling-visual-design` | 参考片细读、场景与情绪调度、拼板与入口适配、完整原稿归档与逐段解读、长稿收益及成本、提示词＋参考图＋输出对照、动作因果与审片；只学习时止于研究 |
+| 镜头语言导演 | `shot-language-director` | **导演模式 + 通用 AI 视频投喂入口**：镜头串、逐镜参数、走位轴线、情绪反应、景别衔接、长单元时长、参考图绑定与尾帧承接；其他平台剧情类可复制提示词先读 `references/ai-video-feed-master.md`，可灵必须先进入专用模块；角色外形/身材有实测写法 |
+| [可灵画面设计与提示词](../kling-visual-design/SKILL.md) | `kling-visual-design` | **可灵任务必经入口**；参考片细读、场景与情绪调度、拼板与入口适配、完整原稿归档与逐段解读、长稿收益及成本、提示词＋参考图＋输出对照、动作因果与审片；只学习时止于研究 |
 | 表演提示词导演 | `performance-prompt-director` | 情绪过程、剂量滑杆、动作必要性 |
 | 配音与字幕导演 | `manju-voice-director` | 情绪→发声参数、声线三参数、角色出场名字条、字幕四条硬规范 |
 | 小爆款实验室 | `short-story-hitlab` | **2 分钟走心故事**：八大赛道选题、标题六式、150 秒五段式、系列化；6 份文件 + 78 条真实样本库 + `hit_check.py` 自检 |
@@ -56,9 +64,9 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 有参考视频，想学情绪烘托、道具设计、镜头衔接 | 0 参考研究 → `kling-visual-design`；只交学习拆解 |
 | 成组提供原提示词、拼板和生成视频，想学习具体写法的反应 | `kling-visual-design/references/prompt-response-study.md`；登记样本并逐项比较计划与输出 |
 | 要收录原始提示词、详细解读为什么这样写或为什么写长 | [完整原稿与解读索引](../kling-visual-design/references/original-prompts-index.md) + [长提示词设计](../kling-visual-design/references/long-prompt-design.md)；交原稿、解读和成片证据入口 |
-| 要写可灵提示词、首尾帧或审看可灵成片 | `kling-visual-design` 按需联用镜头与表演模块 |
+| 要做可灵画面设计、视频提示词、首尾帧、拼板适配或审片 | **当前 kling-visual-design → 提示词组织 → 按问题选读参考**；格式与能力按具体模型版本和输入模式，遵循集中模型路由 |
 | 要写转场、前后镜怎么接 | 3 分镜里的转场方案（`ai-storyboard-transitions`） |
-| 要按我自己的影视创作习惯做编剧、分镜、资产 | 1→2→3 环，ilm-creation-workflow（点哪个工序读哪份 references） |
+| 要按我自己的影视创作习惯做编剧、分镜、资产 | 1→2→3 环，`film-creation-workflow`（点哪个工序读哪份 references） |
 | 有一堆素材要剪成片 | 8 剪辑合成 |
 
 ## 0–11 共 12 个环节，每环对应哪个技能
@@ -70,10 +78,10 @@ GitHub 同名仓库：`YGtemple/manju-drama-skills`（`skills/<名字>/` 下逐�
 | 0 参考研究与选题 | 学参考片用 `kling-visual-design`；做选题用 `short-story-hitlab` | 参考研究交带时段的证据、设计机制与迁移条件；选题交赛道 + 标题 + 150 秒五段分配 | `douyin-to-wechat-material`（五件套）、`[远] sd-recon-engine`（对标情报卡）、`[远] rea-video`（逐镜工艺判定） |
 | 1 故事与剧本 | **先读 `film-creation-workflow/references/screenwriting.md`**；点名即梦 `jimeng-drama`；纯文本直接写 | 分集大纲 + 逐集剧本（`△` 动作 + 中英双行台词） | `[远] sd-script-engine`（改编分集）、`[远] chinese-script-studio`（单阶段精修）、`[远] blockbuster-script-director`（爽点诊断） |
 | 2 角色与场景资产（美术） | **先读 `film-creation-workflow/references/assets.md`**；出人物设定读 `shot-language-director/references/character-sheet.md`；出图 `doubao-creative-design` + `seedream-55` | 带造型后缀的资产名清单 + 角色综合设定板（一张图：肩部特写 + 正/侧/背全身）/场景卡/道具图 | `[远] sd-asset-engine`（资产三清单）、`[远] script-asset-master`（三位一体提示词）、`[远] film-lira-assets` |
-| 3 分镜 | **先读 `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`**；再用 `manju-storyboard`（格式/机检） | 分镜组 + 组头三块 + 每镜六字段，时长精确加总；转场给图片用途、视频提示词与剪辑切点 | `shot-language-director/references/ai-video-feed-master.md`（要转成可投喂视频段时必读）、`shot-language-director`（镜头/走位/景别）、`kling-visual-design`（情绪铺垫、动作因果与首尾状态）、`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` |
+| 3 分镜 | **先读 `film-creation-workflow/references/storyboard.md` + `ai-storyboard-transitions`**；再用 `manju-storyboard`（格式/机检） | 按项目已采用的分镜字段组织，时长精确加总；转场给图片用途、视频提示词与剪辑切点 | 转可灵投喂稿必须先进入 `kling-visual-design`；其他平台从 `shot-language-director/references/ai-video-feed-master.md` 进入；`shot-language-director` 补镜头/走位/景别，`[远] drama-storyboard-director`、`[远] sd-storyboard-engine` 按需 |
 | 4 表演提示词 | `performance-prompt-director` | 【表演设定】【画面动作】+ 情绪曲线 + 剂量滑杆 | `[远] film-acting`、`[远] ai-drama-prompt-library`（微表情词条） |
 | 5 生图 | `doubao-creative-design` | 主体+造型+动作+景别机位+光影+风格+负面 | `seedream-55`、点名即梦 `dreamina-canvas-cli` |
-| 6 生视频 | `doubao-creative-video`；可灵设计与提示词读 `kling-visual-design`；剧情短剧投喂稿加读 `shot-language-director/references/ai-video-feed-master.md` | 按生成模型容量组织的连续提示词包（素材槽位+情绪弧线+空间调度+动作台词+同期声+尾态+约束） | `seedance-25`、`image_to_video`、HappyWan/Wan 长单元、`[远] sd-feed-engine`（分镜转投喂包） |
+| 6 生视频 | 可灵走当前 kling-visual-design 及提示词组织；其他模型走对应专项，缺专项时用通用投喂入口 | 按真实输入模式组织详细完整正文，配素材分工、表演因果、声画状态与成对接口 | 参数与能力须核实，不从其他模型模板继承 |
 | 7 声音与字幕 | `manju-voice-director` | 情绪→发声参数的台词稿 + 声线分配 + 字幕规范清单 | `text_to_audio_plus` / `dreamina-canvas-cli`（出音）、`doubao-music-skill-moa`（BGM）、`byted-mediakit-shared`（人声分离）、`[远] sd-qc-engine` 声音设计层 |
 | 8 剪辑合成 | `jianying-create`（**必须本地电脑**） | 多轨工程 + 字幕 + 成片 | 点名即梦走 `jimeng-drama` 的 post、`[远] jianying-editor` |
 | 9 素材后处理 | `byted-mediakit-video` | 去字幕/抠像/超清后的干净素材 | `byted-mediakit-image`（去背景、瘦身、打码） |

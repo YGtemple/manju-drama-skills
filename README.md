@@ -37,3 +37,11 @@
 
 - **提示词库**：55 篇原文来自抖音作者「秋秋AI」，我按主题整理了[原文目录和出处](skills/manju-prompt-library/references/00_总目录索引.md)，用于学习与检索，原文权利归原作者。
 - **技能导航与外部资料**：我把具体参考分别列在[导航来源](skills/manju-skill-navigator/references/sources.md)和[外部资料索引](skills/manju-skill-navigator/references/remote-library.md)里。
+
+### 可灵参考研究与模型分流补充
+
+可灵任务先读[专用入口](skills/kling-visual-design/SKILL.md)及其[提示词组织](skills/kling-visual-design/references/prompt-workflow.md)。[模型与技能作用域](skills/manju-skill-navigator/references/model-skill-routing.md)区分共享影视方法与模型专用语法、时长、槽位、材质和声音能力。动态动作可以跨段接续，换镜按信息与动作依据设计。
+
+新增[S07《三点十六分》十五段细读](skills/kling-visual-design/references/prompt-reading-sandianshiliufen.md)、[17份来源原件及独立正文](skills/kling-visual-design/references/original-prompts/S07-sandianshiliufen/README.md)、[成片保留与偏差](skills/kling-visual-design/references/case-sandianshiliufen.md)，以及[跨案例情绪、转场与拼板职责](skills/kling-visual-design/references/cross-case-visual-methods.md)。原稿、设计解释与实际输出分开记录；《追年》关键转场已按加密检查结果修正，未逐项实现的设计不记作成功。
+
+可复制提示词默认详细、完整、可独立使用，以信息、表演、动作因果、空间与声画接口判断是否充分，不设字数配额。每份正文之外附实际统计：`正文共 N 字（不含空白，含标点）`。
