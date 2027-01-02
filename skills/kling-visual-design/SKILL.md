@@ -17,6 +17,7 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 | 成组提供提示词、拼板和视频，想学具体写法的反应 | [提示词、参考板与成片对照方法](references/prompt-response-study.md)；逐项核对后再提出待验证修改 |
 | 要保存作者原始提示词并详细解读 | [原稿全文与逐段解读索引](references/original-prompts-index.md)；原稿、解读与输出证据分别读取 |
 | 为什么写这么长，哪些细节有用、哪些可压缩 | [长提示词的职责、收益和成本](references/long-prompt-design.md)；配合样本逐镜解读 |
+| 开头怎样带出片名、标题是否属于场景、怎样接入人物行动 | [片头与标题设计：S03《荣归故里》](references/title-opening-design.md)，区分可见效果与制作来源 |
 | 有故事，要设计画面和前后呼应 | [情绪设计](references/emotion-design.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 场景漂亮但不推剧情，或群像要收束到个人 | [场景、镜头与情绪调度](references/scene-emotion-staging.md) |
 | 多图拼成一张参考板，或只有首帧／首尾帧入口 | [参考板与提示词适配](references/numbered-reference-board.md)，含无编号方位绑定；先核实实际槽位 |
