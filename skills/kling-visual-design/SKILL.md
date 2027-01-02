@@ -37,6 +37,7 @@ description: 可灵画面设计与视频提示词，面向 Kling 4.5 Preview 等
 | 写可灵首尾帧或视频提示词 | **默认详细完整稿，必读[提示词组织](references/prompt-workflow.md)，执行第6、9节**；共享影视参考按问题选读，精简稿按条件另列 |
 | 巨手失重、扯线拖沓、动作难懂、剪辑反悔 | [项目经验](references/project-lessons.md) + [镜头与动作因果](references/visual-continuity.md) |
 | 45秒剧情拖沓、想增镜又要保留细节，或风格有微小漂移、主体不清楚 | [画风、清晰度与叙事节奏复查](references/style-consistency-and-pacing.md)；镜长按信息变化分配，细节写进连续动作，区分造型材质与剧情光线 |
+| 连续制作续写、用户纠正跳帧／动作重复／尾部空等，或要求主动交稿前检查 | [连续制作反馈与交稿前检查](references/production-feedback-checks.md)；先恢复既定剧情、采用版本与实际尾态，再执行写稿流程第9节 |
 | 审片或新增实测记录 | [审片与迭代](references/review-and-iteration.md) |
 | 信息差如何托住情绪，形状相似是否已精确匹配，持物差异是否属于不同时点 | [S06《不约而同》](references/case-buyueertong.md)；按层次核对，声音另验 |
 
