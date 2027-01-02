@@ -15,6 +15,8 @@
 
 ## 使用方法
 
+**视频提示词默认详细完整：**交付覆盖用户约定全部时段、可独立复制的实际正文，不以概要、局部示例或内部镜头表代替。细节应落实人物意图、信息触发与接收、关系依据、反应过程、动作空间、美术声音及段落接续；物理动作写细之后，继续检查叙事因果。可灵按[专用完整稿要求](skills/kling-visual-design/references/prompt-workflow.md#6-默认交付详细完整稿)执行，其他平台按[通用完整稿要求](skills/shot-language-director/references/ai-video-feed-master.md#默认交付详细完整稿)执行。不机械限定字数；只有用户明确要求精简或核实入口确有限制时，才另列短版或拆分版，保留完整母稿并说明取舍。
+
 **可灵任务必经入口：**用户指定可灵／Kling 的画面设计、视频提示词、首尾帧、拼板适配或审片时，必须先进入[可灵画面设计与提示词](skills/kling-visual-design/SKILL.md)，由该模块组织任务。写可复制提示词时，按“可灵模块 → [可灵提示词组织](skills/kling-visual-design/references/prompt-workflow.md) → [通用投喂检查](skills/shot-language-director/references/ai-video-feed-master.md)及其两份必读参考”执行。只学习或只审片走模块内对应分支；其他平台仍从通用投喂入口进入。
 
 我先把现有稿件、已经确定的角色和场景、这次想做到哪一步交给[技能导航](skills/manju-skill-navigator/SKILL.md)。下面是我拆一场戏时常用的说法：
